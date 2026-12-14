@@ -127,7 +127,7 @@ class GestionUsuariosTest extends TestCase
             ->call('crear')
             ->set('name', 'Nuevo Gruero')
             ->set('email', 'nuevo@fortetowing.com')
-            ->set('password', 'password123')
+            ->set('password', 'password1234')
             ->set('rol', 'gruero')
             ->call('guardar')
             ->assertHasNoErrors();
@@ -168,7 +168,7 @@ class GestionUsuariosTest extends TestCase
             ->set('name', 'Juan Gruero')
             ->set('email', 'juan@fortetowing.com')
             ->set('telefono', '(555) 123-4567')
-            ->set('password', 'password123')
+            ->set('password', 'password1234')
             ->set('rol', 'gruero')
             ->call('guardar')
             ->assertHasNoErrors();
@@ -189,7 +189,7 @@ class GestionUsuariosTest extends TestCase
             ->call('crear')
             ->set('name', 'Sin Telefono')
             ->set('email', 'sintel@fortetowing.com')
-            ->set('password', 'password123')
+            ->set('password', 'password1234')
             ->set('rol', 'mecanico')
             ->call('guardar')
             ->assertHasNoErrors();

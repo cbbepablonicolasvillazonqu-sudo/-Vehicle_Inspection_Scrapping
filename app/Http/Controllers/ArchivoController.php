@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CatalyticConverter;
 use App\Models\Sale;
 use App\Models\Vehicle;
 use App\Models\VehicleDocument;
 use App\Models\VehiclePhoto;
 use App\Services\ServicioArchivos;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -40,15 +42,74 @@ class ArchivoController extends Controller
     {
         $this->autorizar($request, $foto->vehiculo, $foto->expense_id ? 'registrar gastos' : null);
 
-        // ?tam=mini: la misma foto, más chica, con los mismos permisos. Si la
-        // miniatura falta en el disco se entrega la foto: mejor pesada que rota.
-        $ruta = $request->query('tam') === 'mini'
+        return $this->entregar($request, $this->rutaFoto($request, $foto), $foto->nombre_original);
+    }
+
+    /**
+     * Foto del catálogo público: sin sesión, pero solo de la galería (nunca
+     * de un gasto) de un vehículo que está en el catálogo. Todo lo demás da
+     * 404, igual que un id que no existe, para no delatar qué ids hay.
+     */
+    public function fotoCatalogo(Request $request, VehiclePhoto $foto)
+    {
+        abort_if(
+            $foto->expense_id !== null
+                || ! Vehicle::enCatalogo()->whereKey($foto->vehicle_id)->exists(),
+            404,
+        );
+
+        if ($request->query('tam') === 'og' && ($jpeg = $this->vistaPreviaJpeg($foto))) {
+            return $jpeg;
+        }
+
+        return $this->entregar($request, $this->rutaFoto($request, $foto), $foto->nombre_original);
+    }
+
+    /**
+     * ?tam=og: la foto en JPEG de hasta 1200 px de ancho, para la vista previa
+     * al compartir el link de un auto (og:image). Las fotos se guardan solo en
+     * WebP y WhatsApp no siempre muestra WebP en la vista previa.
+     *
+     * Se arma en el momento y no se guarda: se pide una vez por link
+     * compartido, y así no quedan archivos sueltos al borrar la foto. Null si
+     * GD no puede leerla: entonces va la foto tal cual.
+     */
+    private function vistaPreviaJpeg(VehiclePhoto $foto): ?Response
+    {
+        $disco = filled($foto->ruta) ? app(ServicioArchivos::class)->discoDe($foto->ruta) : null;
+        $imagen = $disco ? @imagecreatefromstring((string) $disco->get($foto->ruta)) : false;
+
+        if ($imagen === false) {
+            return null;
+        }
+
+        if (imagesx($imagen) > 1200) {
+            $imagen = imagescale($imagen, 1200);
+        }
+
+        ob_start();
+        imagejpeg($imagen, null, 82);
+
+        return response((string) ob_get_clean(), 200, [
+            'Content-Type' => 'image/jpeg',
+            'Content-Disposition' => 'inline; filename="vista-previa.jpg"',
+            // Igual que las demás fotos: un auto que sale del catálogo deja
+            // de mostrar su foto apenas el servidor la niega.
+            'Cache-Control' => 'no-cache, private',
+        ]);
+    }
+
+    /**
+     * ?tam=mini: la misma foto, más chica, con los mismos permisos. Si la
+     * miniatura falta en el disco se entrega la foto: mejor pesada que rota.
+     */
+    private function rutaFoto(Request $request, VehiclePhoto $foto): ?string
+    {
+        return $request->query('tam') === 'mini'
             && filled($foto->ruta_miniatura)
             && app(ServicioArchivos::class)->discoDe($foto->ruta_miniatura)
                 ? $foto->ruta_miniatura
                 : $foto->ruta;
-
-        return $this->entregar($request, $ruta, $foto->nombre_original);
     }
 
     /** Documento del vehículo: la sección "Fotos, VIN y documentos". */
@@ -65,6 +126,24 @@ class ArchivoController extends Controller
         $this->autorizar($request, $venta->vehiculo);
 
         return $this->entregar($request, $venta->contrato_ruta, $venta->contrato_nombre);
+    }
+
+    /**
+     * Foto de un catalizador: solo quien gestiona catalizadores (el Admin).
+     * Sigue abriendo aunque el auto de origen se haya borrado: el registro de
+     * catalizadores lo conserva. ?tam=mini entrega la miniatura.
+     */
+    public function catalizador(Request $request, CatalyticConverter $catalizador)
+    {
+        abort_unless($request->user()->can('gestionar catalizadores'), 403);
+
+        $ruta = $request->query('tam') === 'mini'
+            && filled($catalizador->foto_miniatura)
+            && app(ServicioArchivos::class)->discoDe($catalizador->foto_miniatura)
+                ? $catalizador->foto_miniatura
+                : $catalizador->foto_ruta;
+
+        return $this->entregar($request, $ruta, $catalizador->foto_nombre);
     }
 
     private function autorizar(Request $request, ?Vehicle $vehiculo, ?string $permiso = null): void

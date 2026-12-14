@@ -2,18 +2,21 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * La raíz redirige al panel (y este, sin sesión, al login).
-     */
-    public function test_la_raiz_redirige_al_panel(): void
-    {
-        $response = $this->get('/');
+    use RefreshDatabase;
 
-        $response->assertRedirect('/panel');
+    /**
+     * La raíz es el catálogo público: responde sin sesión, sin redirigir al
+     * login. Las pruebas a fondo están en CatalogoPublico*Test.
+     */
+    public function test_la_raiz_muestra_el_catalogo_publico(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Autos en venta');
     }
 }

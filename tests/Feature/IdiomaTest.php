@@ -186,16 +186,18 @@ class IdiomaTest extends TestCase
     /** Barrido en los dos sentidos: cada idioma muestra solo lo suyo. */
     public function test_las_pantallas_principales_no_mezclan_idiomas(): void
     {
-        $enEspanol = ['Vehículos', 'Precio de compra', 'CASA HUGO', 'Auditoría del vehículo', 'Usuarios'];
-        $enIngles = ['Vehicles', 'Purchase price', "HUGO'S HOUSE", 'Vehicle audit log', 'Users'];
+        $enEspanol = ['Vehículos', 'Precio de compra', 'CASA HUGO', 'Auditoría del vehículo', 'Usuarios', 'Catalizadores', 'Guardado'];
+        $enIngles = ['Vehicles', 'Purchase price', "HUGO'S HOUSE", 'Vehicle audit log', 'Users', 'Catalytic converters', 'In storage'];
 
         foreach ([['en', $enEspanol], ['es', $enIngles]] as [$idioma, $noDebeVerse]) {
             $usuario = User::factory()->create(['locale' => $idioma])->assignRole('admin');
             $vehiculo = Vehicle::factory()->create([
                 'ubicacion_destino' => UbicacionDestino::CasaHugo,
             ]);
+            // Un catalizador guardado en CASA HUGO, para la pestaña Catalizadores.
+            $vehiculo->catalizadores()->create(['modelo' => 'AB-1', 'lugar' => 'casa_hugo', 'fecha' => now()->format('Y-m-d')]);
 
-            $rutas = ['/panel', '/vehiculos', "/vehiculos/{$vehiculo->id}", '/usuarios', '/reportes/ganancias'];
+            $rutas = ['/panel', '/vehiculos', "/vehiculos/{$vehiculo->id}", '/usuarios', '/reportes/ganancias', '/catalizadores'];
 
             foreach ($rutas as $ruta) {
                 $respuesta = $this->actingAs($usuario)->get($ruta)->assertOk();

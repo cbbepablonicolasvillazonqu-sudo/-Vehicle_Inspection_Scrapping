@@ -49,6 +49,9 @@ class RolesYPermisosSeeder extends Seeder
             // Fotos, VIN y documentos del vehículo desde la ficha. Lo tienen
             // todos los roles: cada uno sobre los vehículos que puede ver.
             'completar datos del vehiculo',
+            // "Enviar a CAT" y la pestaña Catalizadores (con su Excel). Solo
+            // el Admin, como el Junk car.
+            'gestionar catalizadores',
         ];
 
         foreach ($permisos as $permiso) {

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\EstadoVehiculo;
+use App\Exports\VehiculosExport;
 use App\Livewire\Vehiculos\GestorVenta;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -231,7 +232,7 @@ class VentaOpcionalTest extends TestCase
         ])->assertHasNoErrors();
 
         $admin = $this->usuarioConRol('admin');
-        $export = new \App\Exports\VehiculosExport($admin);
+        $export = new VehiculosExport($admin);
         $fila = array_combine($export->headings(), $export->map($vehiculo->fresh()));
 
         // Las dos celdas van vacías, nunca en 0 ni en negativo.

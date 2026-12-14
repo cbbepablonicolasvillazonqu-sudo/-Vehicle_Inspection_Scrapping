@@ -60,6 +60,13 @@ class AuditLog extends Model
             'portada_cambiada' => 'Portada cambiada',
             'documento_subido' => 'Documento subido',
             'documento_eliminado' => 'Documento eliminado',
+            // Enviar a CAT (catalizadores).
+            'enviado_a_cat' => 'Enviado a CAT',
+            'catalizador_registrado' => 'Catalizador registrado',
+            'catalizador_editado' => 'Catalizador editado',
+            'catalizador_vendido' => 'Catalizador vendido',
+            'catalizador_guardado' => 'Catalizador vuelto a guardado',
+            'catalizador_eliminado' => 'Catalizador eliminado',
             default => ucfirst(str_replace('_', ' ', $this->accion)),
         });
     }

@@ -3,11 +3,11 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="font-bold text-lg text-slate-800 flex items-center gap-2">
-                <x-icono nombre="reportes" clase="w-6 h-6 text-blue-600" /> {{ __('Reporte de ganancias') }}
+                <x-icono nombre="reportes" clase="w-6 h-6 text-marca-morado" /> {{ __('Reporte de ganancias') }}
             </h2>
 
             <div class="flex flex-wrap items-center gap-2">
-                <input type="month" wire:model.live="mes" class="campo !w-auto py-2">
+                <input type="month" aria-label="{{ __('Mes del reporte') }}" wire:model.live="mes" class="campo !w-auto py-2">
                 <a href="{{ route('exportar.ganancias', ['mes' => $mes]) }}" class="btn-secundario btn-sm text-green-700 border-green-200 hover:bg-green-50">
                     <x-icono nombre="descargar" clase="w-4 h-4" /> {{ __('Exportar Excel') }}
                 </a>
@@ -66,7 +66,7 @@
         </div>
 
         <p class="text-sm text-slate-500 flex items-center gap-2">
-            <x-icono nombre="archivo" clase="w-4 h-4 text-slate-400" />
+            <x-icono nombre="archivo" clase="w-4 h-4 text-slate-500" />
             {{ __('Capital invertido en el inventario actual:') }} <span class="font-semibold text-slate-800 tabular">{{ dinero($invertidoInventario) }}</span>
         </p>
 
@@ -80,7 +80,7 @@
                             <span class="font-semibold text-slate-900 truncate">{{ $salida['vehiculo']->nombreCompleto() }}</span>
                             <span class="font-bold tabular {{ $salida['ganancia'] >= 0 ? 'text-green-700' : 'text-red-700' }}">{{ dinero($salida['ganancia']) }}</span>
                         </div>
-                        <div class="text-xs text-slate-400 mt-1 tabular">
+                        <div class="text-xs text-slate-500 mt-1 tabular">
                             {{ __($salida['tipo']) }} · {{ fecha($salida['fecha']) }} ·
                             {{ __('compra') }} {{ dinero($salida['compra']) }} · {{ __('gastos') }} {{ dinero($salida['gastos']) }} · {{ __('recibido') }} {{ dinero($salida['recuperado']) }}
                         </div>
@@ -108,13 +108,13 @@
                         @forelse ($salidas as $salida)
                             <tr class="hover:bg-slate-50">
                                 <td class="px-4 py-3">
-                                    <a href="{{ route('vehiculos.ficha', $salida['vehiculo']) }}" class="font-medium text-blue-700 hover:underline">
+                                    <a href="{{ route('vehiculos.ficha', $salida['vehiculo']) }}" class="font-medium text-marca-morado hover:underline">
                                         {{ $salida['vehiculo']->nombreCompleto() }}
                                     </a>
-                                    <div class="text-xs text-slate-400 font-mono">{{ $salida['vehiculo']->vin }}</div>
+                                    <div class="text-xs text-slate-500 font-mono">{{ $salida['vehiculo']->vin }}</div>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <span class="chip {{ $salida['tipo'] === 'Venta' ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700' }}">
+                                    <span class="chip {{ $salida['tipo'] === 'Venta' ? 'bg-marca-morado/20 text-marca-morado-claro' : 'bg-slate-200 text-slate-700' }}">
                                         {{ __($salida['tipo']) }}
                                     </span>
                                 </td>

@@ -26,9 +26,9 @@ enum CategoriaGasto: string
     {
         return match ($this) {
             self::Reparacion => 'bg-amber-100 text-amber-800',
-            self::Piezas => 'bg-indigo-100 text-indigo-800',
-            self::GruaTransporte => 'bg-cyan-100 text-cyan-800',
-            self::TituloTramites => 'bg-violet-100 text-violet-800',
+            self::Piezas => 'bg-marca-morado/20 text-marca-morado-claro',
+            self::GruaTransporte => 'bg-teal-100 text-teal-800',
+            self::TituloTramites => 'bg-pink-100 text-pink-800',
             self::Otro => 'bg-slate-100 text-slate-700',
         };
     }

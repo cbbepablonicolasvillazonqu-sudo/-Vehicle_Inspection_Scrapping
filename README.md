@@ -1,6 +1,6 @@
-# Forte Towing — Inventario de Vehículos
+# The Underground Auto — Inventario de Vehículos
 
-Aplicación web (con soporte **PWA**, instalable en el celular) para gestionar el inventario de vehículos de **Forte Towing**: compra de autos usados, reparación, venta o desguace, con control de gastos, rentabilidad y auditoría completa.
+Aplicación web (con soporte **PWA**, instalable en el celular) para gestionar el inventario de vehículos de **The Underground Auto** (antes Forte Towing): compra de autos usados, reparación, venta o desguace, con control de gastos, rentabilidad y auditoría completa.
 
 ## Stack
 

@@ -2,7 +2,7 @@
     @if ($this->esJunkCar())
         <div class="tarjeta p-4 sm:p-6">
             <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                <x-icono nombre="engranaje" clase="w-5 h-5 text-slate-400" /> {{ __('Datos del Junk car') }}
+                <x-icono nombre="engranaje" clase="w-5 h-5 text-slate-500" /> {{ __('Datos del Junk car') }}
             </h3>
 
             @if ($this->puedeCompletar())
@@ -41,14 +41,14 @@
             @else
                 <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Catalizador') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Catalizador') }}</dt>
                         <dd class="font-semibold text-slate-800">
                             {{ $vehiculo->tiene_catalizador === null ? '—' : ($vehiculo->tiene_catalizador ? __('Sí') : __('No')) }}
                         </dd>
                     </div>
                     @can('ver precios compra')
                         <div>
-                            <dt class="text-slate-400 text-xs">{{ __('Monto pagado por el Junk car') }}</dt>
+                            <dt class="text-slate-500 text-xs">{{ __('Monto pagado por el Junk car') }}</dt>
                             <dd class="font-semibold text-slate-800 tabular">
                                 {{ $vehiculo->desguace?->monto_recibido !== null ? dinero($vehiculo->desguace->monto_recibido) : '—' }}
                             </dd>

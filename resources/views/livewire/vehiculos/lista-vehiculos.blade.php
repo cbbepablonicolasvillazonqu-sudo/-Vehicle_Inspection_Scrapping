@@ -27,7 +27,7 @@
         {{-- Búsqueda y filtro --}}
         <div class="tarjeta p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2 relative">
-                <x-icono nombre="buscar" clase="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <x-icono nombre="buscar" clase="w-5 h-5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input type="search"
                        wire:model.live.debounce.250ms="busqueda"
                        placeholder="{{ __('Buscar por marca, modelo, VIN o año…') }}"
@@ -36,12 +36,12 @@
                 {{-- Entre el retardo y el viaje al servidor la pantalla se
                      quedaba quieta y parecia que el buscador no respondia. --}}
                 <span wire:loading wire:target="busqueda"
-                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-blue-700">
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-marca-morado">
                     {{ __('Buscando…') }}
                 </span>
             </div>
             <div>
-                <select wire:model.live="filtroEstado" class="campo">
+                <select wire:model.live="filtroEstado" class="campo" aria-label="{{ __('Filtrar por estado') }}">
                     <option value="">{{ __('Todos los estados') }}</option>
                     @foreach ($estados as $valor => $etiqueta)
                         <option value="{{ $valor }}">{{ $etiqueta }}</option>
@@ -80,7 +80,7 @@
                             <div class="font-bold text-slate-900 leading-tight truncate">{{ $vehiculo->nombreCompleto() }}</div>
                             <span class="w-2.5 h-2.5 mt-1.5 rounded-full shrink-0 {{ $vehiculo->estado->colorPunto() }}"></span>
                         </div>
-                        <div class="text-xs text-slate-400 font-mono mt-0.5 truncate">{{ $vehiculo->vin }}</div>
+                        <div class="text-xs text-slate-500 font-mono mt-0.5 truncate">{{ $vehiculo->vin }}</div>
 
                         <span class="chip mt-2 {{ $vehiculo->estado->colorBadge() }}">{{ $vehiculo->estado->etiquetaCorta() }}</span>
 
@@ -97,7 +97,7 @@
 
                         @if ($vehiculo->precio_sugerido !== null && ! $vehiculo->estado->esFinal())
                             <div class="mt-0.5 text-sm text-slate-600 tabular">
-                                {{ __('Sugerido:') }} <span class="font-bold text-blue-800">{{ dinero($vehiculo->precio_sugerido) }}</span>
+                                {{ __('Precio:') }} <span class="font-bold text-marca-dorado">{{ dinero($vehiculo->precio_sugerido) }}</span>
                             </div>
                         @endif
                     </div>

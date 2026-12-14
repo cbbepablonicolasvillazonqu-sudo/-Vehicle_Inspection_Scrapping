@@ -1,6 +1,6 @@
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center gap-3 mb-5">
-        <a href="{{ route('vehiculos.index') }}" wire:navigate class="btn-secundario btn-sm">
+        <a href="{{ route('vehiculos.index') }}" wire:navigate class="btn-secundario btn-sm" aria-label="{{ __('Volver') }}">
             <x-icono nombre="flecha-izq" clase="w-4 h-4" />
         </a>
         <div>
@@ -44,7 +44,7 @@
             <x-text-input id="ubicacion_origen_url" type="url" wire:model="ubicacion_origen_url"
                           class="block w-full" inputmode="url" autocomplete="off"
                           placeholder="https://maps.app.goo.gl/..." required />
-            <p class="text-xs text-slate-400 mt-1">{{ __('Compartir ubicación desde Google Maps y pegar el enlace aquí.') }}</p>
+            <p class="text-xs text-slate-500 mt-1">{{ __('Compartir ubicación desde Google Maps y pegar el enlace aquí.') }}</p>
             <x-input-error :messages="$errors->get('ubicacion_origen_url')" />
         </div>
 
@@ -55,7 +55,7 @@
                     {{ __('No hay usuarios con rol Gruero. Creá uno desde Usuarios.') }}
                 </p>
             @else
-                <select id="asignado_a" wire:model="asignado_a" class="campo w-full" required>
+                <select id="asignado_a" aria-label="{{ __('Gruero asignado') }}" wire:model="asignado_a" class="campo w-full" required>
                     <option value="">{{ __('Seleccionar gruero…') }}</option>
                     @foreach ($grueros as $gruero)
                         <option value="{{ $gruero->id }}">{{ $gruero->name }}</option>

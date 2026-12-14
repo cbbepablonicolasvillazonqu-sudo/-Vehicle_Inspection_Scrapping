@@ -20,6 +20,6 @@
 <div class="sm:col-span-2">
     <x-input-label for="notas_desguace" :value="__('Notas')" />
     <textarea id="notas_desguace" rows="2" wire:model="notas"
-              class="mt-1 block w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm text-base"></textarea>
+              class="mt-1 block w-full border-gray-300 focus:border-marca-morado focus:ring-marca-morado rounded-md shadow-sm text-base"></textarea>
     <x-input-error :messages="$errors->get('notas')" class="mt-2" />
 </div>

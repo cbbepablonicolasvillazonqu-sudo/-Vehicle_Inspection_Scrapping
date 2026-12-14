@@ -82,6 +82,10 @@ class MatrizAccesoTest extends TestCase
 
             '/recojos/asignar' => ['admin' => 200, 'gruero' => 403, 'mecanico' => 403, 'vendedor' => 403],
             '/junk-car' => ['admin' => 200, 'gruero' => 403, 'mecanico' => 403, 'vendedor' => 403],
+
+            // Enviar a CAT: la pestaña y su Excel son solo del Admin.
+            '/catalizadores' => ['admin' => 200, 'gruero' => 403, 'mecanico' => 403, 'vendedor' => 403],
+            '/exportar/catalizadores' => ['admin' => 200, 'gruero' => 403, 'mecanico' => 403, 'vendedor' => 403],
         ];
     }
 
@@ -115,7 +119,8 @@ class MatrizAccesoTest extends TestCase
         $this->get('/up')->assertOk();
         $this->get('/offline')->assertOk();
         $this->get('/login')->assertOk();
-        $this->get('/')->assertRedirect('/panel');
+        // La raíz es el catálogo público (antes redirigía al panel).
+        $this->get('/')->assertOk();
 
         // El cambio de idioma funciona sin sesión (se usa desde el login) y un
         // idioma inexistente no rompe: cae al idioma por defecto.
@@ -145,6 +150,8 @@ class MatrizAccesoTest extends TestCase
             EstadoVehiculo::Publicado->value => ['admin' => 200, 'mecanico' => 403, 'vendedor' => 200],
             EstadoVehiculo::Vendido->value => ['admin' => 200, 'mecanico' => 403, 'vendedor' => 200],
             EstadoVehiculo::Desguace->value => ['admin' => 200, 'mecanico' => 403, 'vendedor' => 403],
+            // Sin catalizador ya no es trabajo del taller ni está a la venta.
+            EstadoVehiculo::EnCat->value => ['admin' => 200, 'mecanico' => 403, 'vendedor' => 403],
         ];
 
         foreach ($esperado as $estado => $porRol) {

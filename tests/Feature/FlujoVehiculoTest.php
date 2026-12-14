@@ -10,7 +10,6 @@ use App\Models\Vehicle;
 use App\Services\ServicioEstadoVehiculo;
 use Database\Seeders\RolesYPermisosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use Tests\TestCase;

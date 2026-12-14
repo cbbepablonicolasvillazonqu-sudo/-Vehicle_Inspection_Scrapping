@@ -32,7 +32,7 @@ class GananciasExport implements FromCollection, ShouldAutoSize, WithCustomValue
 
     public function collection(): Collection
     {
-        $inicio = Carbon::createFromFormat('Y-m', $this->mes)->startOfMonth();
+        $inicio = Carbon::createFromFormat('!Y-m', $this->mes)->startOfMonth();
         $fin = $inicio->copy()->endOfMonth();
 
         $rentabilidad = app(ServicioRentabilidad::class);

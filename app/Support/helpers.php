@@ -1,5 +1,18 @@
 <?php
 
+use App\Enums\CategoriaGasto;
+use App\Enums\ColorVehiculo;
+use App\Enums\EstadoCatalizador;
+use App\Enums\EstadoTitulo;
+use App\Enums\EstadoVehiculo;
+use App\Enums\EtapaFoto;
+use App\Enums\LugarCatalizador;
+use App\Enums\MetodoPago;
+use App\Enums\MetodoPagoGruero;
+use App\Enums\UbicacionDestino;
+use App\Models\Vehicle;
+use Carbon\CarbonInterface;
+
 if (! function_exists('dinero')) {
     /**
      * Formatea un monto como dinero en dólares: 1234.5 => "$1,234.50".
@@ -56,18 +69,21 @@ if (! function_exists('valorCampo')) {
         }
 
         $enums = [
-            'categoria' => App\Enums\CategoriaGasto::class,
-            'de' => App\Enums\EstadoVehiculo::class,
-            'a' => App\Enums\EstadoVehiculo::class,
-            'estado' => App\Enums\EstadoVehiculo::class,
-            'pago' => App\Enums\MetodoPagoGruero::class,
-            'metodo_pago_gruero' => App\Enums\MetodoPagoGruero::class,
-            'metodo_pago' => App\Enums\MetodoPago::class,
-            'destino' => App\Enums\UbicacionDestino::class,
-            'ubicacion_destino' => App\Enums\UbicacionDestino::class,
-            'titulacion' => App\Enums\EstadoTitulo::class,
-            'estado_titulo' => App\Enums\EstadoTitulo::class,
-            'etapa' => App\Enums\EtapaFoto::class,
+            'categoria' => CategoriaGasto::class,
+            'de' => EstadoVehiculo::class,
+            'a' => EstadoVehiculo::class,
+            'estado' => EstadoVehiculo::class,
+            'pago' => MetodoPagoGruero::class,
+            'metodo_pago_gruero' => MetodoPagoGruero::class,
+            'metodo_pago' => MetodoPago::class,
+            'destino' => UbicacionDestino::class,
+            'ubicacion_destino' => UbicacionDestino::class,
+            'titulacion' => EstadoTitulo::class,
+            'estado_titulo' => EstadoTitulo::class,
+            'etapa' => EtapaFoto::class,
+            'color' => ColorVehiculo::class,
+            'lugar' => LugarCatalizador::class,
+            'estado_catalizador' => EstadoCatalizador::class,
         ];
 
         if (isset($enums[$campo]) && is_string($valor)) {
@@ -91,6 +107,7 @@ if (! function_exists('motivoPendiente')) {
         return match ($motivo) {
             'sin_precio_venta' => __('Falta el precio de venta'),
             'sin_monto_junk' => __('Falta el monto del Junk car'),
+            'sin_fecha' => __('Falta la fecha'),
             default => __('Falta el precio de compra'),
         };
     }
@@ -98,8 +115,56 @@ if (! function_exists('motivoPendiente')) {
 
 if (! function_exists('fecha')) {
     /** Fecha en formato corto, o un guion si todavía no se cargó. */
-    function fecha(?\Carbon\CarbonInterface $valor): string
+    function fecha(?CarbonInterface $valor): string
     {
         return $valor?->format('d/m/Y') ?? '—';
+    }
+}
+
+if (! function_exists('enlaceWhatsapp')) {
+    /**
+     * Enlace https://wa.me/... que abre un chat con el negocio con el mensaje
+     * ya escrito. Null si no hay número configurado (WHATSAPP_NUMERO): la
+     * vista entonces no muestra el botón, en vez de un enlace roto.
+     *
+     * Sin mensaje, usa el saludo general del catálogo.
+     */
+    function enlaceWhatsapp(?string $mensaje = null): ?string
+    {
+        // wa.me exige solo dígitos: se limpian "+", espacios y guiones.
+        $numero = preg_replace('/\D+/', '', (string) config('forte.whatsapp'));
+
+        if ($numero === '') {
+            return null;
+        }
+
+        $mensaje ??= __('Hola :negocio, quisiera información sobre los autos en venta.', [
+            'negocio' => config('app.name'),
+        ]);
+
+        return 'https://wa.me/'.$numero.'?text='.rawurlencode($mensaje);
+    }
+}
+
+if (! function_exists('enlaceWhatsappAuto')) {
+    /**
+     * Enlace de WhatsApp para preguntar por un auto del catálogo. El mensaje
+     * sale listo para enviar, una línea por dato: el auto (año, marca y
+     * modelo), su color, sus millas, su precio y el link a su ficha pública,
+     * así el vendedor sabe de cuál se trata sin preguntar. Lo que el auto no
+     * tiene cargado (color, millas, precio) no aparece.
+     */
+    function enlaceWhatsappAuto(Vehicle $vehiculo): ?string
+    {
+        $lineas = array_filter([
+            __('Hola, me interesa este auto que vi en :negocio:', ['negocio' => config('app.name')]),
+            __('Auto: :auto', ['auto' => $vehiculo->nombreCompleto()]),
+            $vehiculo->color ? __('Color: :color', ['color' => $vehiculo->color->etiqueta()]) : null,
+            $vehiculo->millas !== null ? __('Millas: :millas', ['millas' => number_format($vehiculo->millas)]) : null,
+            $vehiculo->precio_sugerido !== null ? __('Precio: :precio', ['precio' => dinero($vehiculo->precio_sugerido)]) : null,
+            route('catalogo.ficha', $vehiculo->id),
+        ]);
+
+        return enlaceWhatsapp(implode("\n", $lineas));
     }
 }

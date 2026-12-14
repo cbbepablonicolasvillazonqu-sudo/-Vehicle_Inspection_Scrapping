@@ -8,7 +8,7 @@
 
         <div class="tarjeta p-5 sm:p-7">
             <h2 class="font-bold text-xl text-slate-800 mb-5 flex items-center gap-2">
-                <x-icono nombre="vehiculo" clase="w-6 h-6 text-blue-600" />
+                <x-icono nombre="vehiculo" clase="w-6 h-6 text-marca-morado" />
                 {{ $vehiculo ? __('Editar vehículo') : __('Nuevo vehículo') }}
             </h2>
 
@@ -42,6 +42,17 @@
                     <x-input-label for="millas" :value="__('Millas *')" />
                     <x-text-input id="millas" type="number" inputmode="numeric" class="block w-full" wire:model="millas" placeholder="120000" />
                     <x-input-error :messages="$errors->get('millas')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="color" :value="__('Color')" />
+                    <select id="color" wire:model="color" class="campo">
+                        <option value="">{{ __('— Sin indicar —') }}</option>
+                        @foreach ($colores as $valor => $etiqueta)
+                            <option value="{{ $valor }}">{{ $etiqueta }}</option>
+                        @endforeach
+                    </select>
+                    <x-input-error :messages="$errors->get('color')" class="mt-2" />
                 </div>
 
                 <div>
@@ -99,7 +110,7 @@
                                     <img src="{{ $urlPrevia ?? $fotoActual->urlMiniatura() }}" alt="{{ __('Foto del vehículo') }}"
                                          class="w-full h-full object-cover">
                                 @else
-                                    <div class="grid place-items-center w-full h-full text-slate-400 px-2 text-center">
+                                    <div class="grid place-items-center w-full h-full text-slate-500 px-2 text-center">
                                         <x-icono nombre="sin-foto" clase="w-7 h-7 mx-auto" />
                                         <span class="block text-[10px] mt-1 truncate w-full">{{ $foto->getClientOriginalName() }}</span>
                                     </div>
@@ -109,22 +120,22 @@
                                     <button type="button" wire:click="quitarFotoSeleccionada"
                                             class="absolute top-1 right-1 bg-slate-900/70 hover:bg-red-600 text-white rounded-full w-6 h-6 grid place-items-center text-xs font-bold"
                                             aria-label="{{ __('Quitar') }}">✕</button>
-                                    <span class="absolute bottom-0 inset-x-0 bg-blue-700/90 text-white text-[10px] text-center py-0.5">{{ __('Nueva') }}</span>
+                                    <span @class(['absolute bottom-0 inset-x-0 text-white text-[10px] text-center py-0.5', 'bg-red-600/90' => $errors->has('foto'), 'bg-marca-morado/90' => ! $errors->has('foto')])>{{ $errors->has('foto') ? __('Rechazada') : __('Nueva') }}</span>
                                 @endif
                             </div>
                         @endif
 
                         {{-- Zona para elegir o arrastrar --}}
-                        <div class="relative flex-1 min-w-[200px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 transition p-5 text-center">
+                        <div class="relative flex-1 min-w-[200px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-marca-morado/60 hover:bg-marca-morado/5 transition p-5 text-center">
                             <input type="file" wire:model="foto" accept="image/*"
                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                    aria-label="{{ __('Elegir foto') }}">
-                            <x-icono nombre="camara" clase="w-8 h-8 mx-auto text-slate-400" />
+                            <x-icono nombre="camara" clase="w-8 h-8 mx-auto text-slate-500" />
                             <p class="mt-2 text-sm font-semibold text-slate-700">
                                 {{ $fotoActual ? __('Toca para cambiar la foto') : __('Toca para elegir una foto o arrástrala aquí') }}
                             </p>
-                            <p class="text-xs text-slate-400 mt-0.5">{{ __('Una foto, máx. 10 MB') }}</p>
-                            <p class="text-sm text-blue-700 font-medium mt-2" wire:loading wire:target="foto">{{ __('Cargando archivo…') }}</p>
+                            <p class="text-xs text-slate-500 mt-0.5">{{ __('Una foto, máx. 10 MB') }}</p>
+                            <p class="text-sm text-marca-morado font-medium mt-2" wire:loading wire:target="foto">{{ __('Cargando archivo…') }}</p>
                         </div>
                     </div>
 

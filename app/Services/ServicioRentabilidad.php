@@ -123,7 +123,11 @@ class ServicioRentabilidad
             return $delPeriodo->values();
         }
 
-        $sinFecha = $this->salidas()->filter(fn (array $s) => $pendiente($s) && $s['fecha'] === null);
+        // También las que tienen todos los importes pero no la fecha: suman en
+        // la ganancia acumulada y, sin esto, no se verían en ningún mes.
+        $sinFecha = $this->salidas()
+            ->filter(fn (array $s) => $s['fecha'] === null)
+            ->map(fn (array $s) => $s['motivo'] === null ? [...$s, 'motivo' => 'sin_fecha'] : $s);
 
         return $delPeriodo->concat($sinFecha)->values();
     }

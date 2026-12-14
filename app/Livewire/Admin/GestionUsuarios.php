@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -59,8 +60,8 @@ class GestionUsuarios extends Component
             ],
             'telefono' => ['nullable', 'string', 'max:30'],
             'password' => $this->usuarioId
-                ? ['nullable', 'string', 'min:8']
-                : ['required', 'string', 'min:8'],
+                ? ['nullable', 'string', Password::defaults()]
+                : ['required', 'string', Password::defaults()],
             'rol' => ['required', Rule::exists('roles', 'name')],
         ];
     }

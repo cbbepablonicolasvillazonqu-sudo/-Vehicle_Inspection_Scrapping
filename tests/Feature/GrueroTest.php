@@ -8,6 +8,7 @@ use App\Livewire\Vehiculos\AsignarRecojo;
 use App\Livewire\Vehiculos\EnvioJunkCar;
 use App\Livewire\Vehiculos\GestorJunkCar;
 use App\Livewire\Vehiculos\GestorRecojo;
+use App\Models\ScrapRecord;
 use App\Models\User;
 use App\Models\Vehicle;
 use Database\Seeders\RolesYPermisosSeeder;
@@ -218,7 +219,7 @@ class GrueroTest extends TestCase
 
         // Se crea el registro de Junk car; monto y empresa se completan luego.
         $this->assertDatabaseHas('scrap_records', ['vehicle_id' => $uno->id, 'monto_recibido' => null]);
-        $this->assertSame(2, \App\Models\ScrapRecord::count());
+        $this->assertSame(2, ScrapRecord::count());
     }
 
     public function test_gruero_no_decide_que_vehiculo_va_a_junk_car(): void

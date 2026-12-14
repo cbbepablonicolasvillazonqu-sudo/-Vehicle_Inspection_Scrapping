@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ColorVehiculo;
 use App\Enums\EstadoTitulo;
 use App\Enums\EstadoVehiculo;
 use App\Enums\MetodoPagoGruero;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
 
 class Vehicle extends Model
 {
@@ -24,6 +26,7 @@ class Vehicle extends Model
         'anio',
         'vin',
         'millas',
+        'color',
         'precio_compra',
         'precio_sugerido',
         'fecha_compra',
@@ -44,6 +47,7 @@ class Vehicle extends Model
         return [
             'anio' => 'integer',
             'millas' => 'integer',
+            'color' => ColorVehiculo::class,
             'precio_compra' => 'decimal:2',
             'precio_sugerido' => 'decimal:2',
             'monto_pagado' => 'decimal:2',
@@ -138,6 +142,12 @@ class Vehicle extends Model
         return $this->hasOne(ScrapRecord::class);
     }
 
+    /** Catalizadores que se le sacaron ("Enviar a CAT"). Puede tener varios. */
+    public function catalizadores(): HasMany
+    {
+        return $this->hasMany(CatalyticConverter::class)->latest('fecha')->latest('id');
+    }
+
     /* ------------------------------- Scopes ------------------------------- */
 
     /**
@@ -168,7 +178,22 @@ class Vehicle extends Model
             ]);
         }
 
-        return $query;
+        // Denegar por defecto: el admin ve todo de forma explícita; un rol
+        // nuevo no ve nada hasta que se defina qué le toca.
+        return $usuario->hasRole('admin') ? $query : $query->whereIn($this->getQualifiedKeyName(), []);
+    }
+
+    /**
+     * Vehículos que se muestran en el catálogo público (portada del sitio):
+     * solo los "Listo para la venta". Publicado se ve como "Vendido" y no va.
+     *
+     * Lo usan la lista, la ficha pública y la ruta de fotos públicas: si cada
+     * uno decidiera por su cuenta, una foto podría quedar abierta de un auto
+     * que ya no está en venta.
+     */
+    public function scopeEnCatalogo(Builder $query): Builder
+    {
+        return $query->where('estado', EstadoVehiculo::Listo);
     }
 
     /**
@@ -179,21 +204,30 @@ class Vehicle extends Model
      * entera contra cada columna por separado, así que "toyota corolla" no
      * encontraba nada aunque el auto estuviera ahí.
      */
-    public function scopeBuscar(Builder $query, string $termino): Builder
+    public function scopeBuscar(Builder $query, string $termino, bool $conVin = true): Builder
     {
-        $palabras = preg_split('/\s+/', trim($termino), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        // Tope de largo y de palabras: el catálogo público usa esta búsqueda
+        // sin sesión, y cada palabra suma condiciones LIKE a la consulta.
+        $palabras = preg_split('/\s+/', mb_substr(trim($termino), 0, 100), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $palabras = array_slice($palabras, 0, 8);
 
         if ($palabras === []) {
             return $query;
         }
 
         foreach ($palabras as $palabra) {
-            $query->where(function (Builder $q) use ($palabra) {
+            $query->where(function (Builder $q) use ($palabra, $conVin) {
                 $patron = '%'.self::escaparComodines($palabra).'%';
 
                 $q->where('marca', 'like', $patron)
-                    ->orWhere('modelo', 'like', $patron)
-                    ->orWhere('vin', 'like', $patron);
+                    ->orWhere('modelo', 'like', $patron);
+
+                // El catálogo público busca sin VIN: el VIN no se muestra, y si
+                // se pudiera buscar, probando pedazos se lo podría adivinar
+                // mirando si el auto aparece o no.
+                if ($conVin) {
+                    $q->orWhere('vin', 'like', $patron);
+                }
 
                 // La tarjeta muestra "2019 Honda Civic": si el año no fuera
                 // buscable, copiar ese texto no encontraría nada.
@@ -227,7 +261,7 @@ class Vehicle extends Model
      * Sin esto, teclear un solo "%" devuelve el inventario completo, que es
      * exactamente lo contrario de filtrar.
      */
-    private static function escaparComodines(string $valor): string
+    public static function escaparComodines(string $valor): string
     {
         return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $valor);
     }
@@ -319,7 +353,7 @@ class Vehicle extends Model
      * cuántos son, sin dar datos. Los eliminados no cuentan: no aparecen en
      * ningún lado y su ficha da 404.
      *
-     * @return array{visibles: \Illuminate\Support\Collection<int, self>, ocultos: int}
+     * @return array{visibles: Collection<int, self>, ocultos: int}
      */
     public static function conMismoVin(string $vin, User $usuario, ?int $excepto = null): array
     {
@@ -379,6 +413,6 @@ class Vehicle extends Model
             ], true);
         }
 
-        return true;
+        return $usuario->hasRole('admin');
     }
 }

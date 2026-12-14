@@ -1,10 +1,10 @@
 <div>
     @if ($venta)
         {{-- Venta cerrada --}}
-        <div class="tarjeta p-4 sm:p-6 border-t-4 border-t-blue-600">
+        <div class="tarjeta p-4 sm:p-6 border-t-4 border-t-marca-morado">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <x-icono nombre="dinero" clase="w-5 h-5 text-blue-600" /> {{ __('Venta') }}
+                    <x-icono nombre="dinero" clase="w-5 h-5 text-marca-morado-claro" /> {{ __('Venta') }}
                 </h3>
 
                 @if ($this->puedeEditarCerrada() && ! $editando)
@@ -24,50 +24,50 @@
             @if (! $editando)
                 <dl class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 text-sm">
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Precio de venta') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Precio de venta') }}</dt>
                         <dd class="font-bold text-lg tabular {{ $venta->precio_venta === null ? 'text-amber-600' : 'text-slate-900' }}">
                             {{-- Sin precio no se muestra $0.00: seria mentir sobre la venta. --}}
                             {{ $venta->precio_venta === null ? __('Sin precio') : dinero($venta->precio_venta) }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Fecha') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Fecha') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ fecha($venta->fecha_venta) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Método de pago') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Método de pago') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ $venta->metodo_pago?->etiqueta() ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Comprador') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Comprador') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ $venta->nombre_comprador ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Teléfono') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Teléfono') }}</dt>
                         <dd>
                             @if ($venta->telefono_comprador)
-                                <a href="tel:{{ $venta->telefono_comprador }}" class="font-semibold text-blue-700 hover:underline inline-flex items-center gap-1">{{ $venta->telefono_comprador }}</a>
+                                <a href="tel:{{ $venta->telefono_comprador }}" class="font-semibold text-marca-morado hover:underline inline-flex items-center gap-1">{{ $venta->telefono_comprador }}</a>
                             @else
                                 <span class="text-slate-300">—</span>
                             @endif
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Correo electrónico') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Correo electrónico') }}</dt>
                         <dd>
                             @if ($venta->email_comprador)
-                                <a href="mailto:{{ $venta->email_comprador }}" class="font-semibold text-blue-700 hover:underline break-all">{{ $venta->email_comprador }}</a>
+                                <a href="mailto:{{ $venta->email_comprador }}" class="font-semibold text-marca-morado hover:underline break-all">{{ $venta->email_comprador }}</a>
                             @else
                                 <span class="text-slate-300">—</span>
                             @endif
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Contrato') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Contrato') }}</dt>
                         <dd>
                             @if ($venta->contratoUrl())
                                 <a href="{{ $venta->contratoUrl() }}" target="_blank" rel="noopener"
-                                   class="font-semibold text-blue-700 hover:underline inline-flex items-center gap-1">
+                                   class="font-semibold text-marca-morado hover:underline inline-flex items-center gap-1">
                                     <x-icono nombre="archivo" clase="w-4 h-4" />
                                     {{ $venta->contratoEsPdf() ? __('Ver PDF') : __('Ver foto') }}
                                 </a>
@@ -77,7 +77,7 @@
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Registrada por') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Registrada por') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ $venta->usuario?->name ?? '—' }}</dd>
                     </div>
 
@@ -88,7 +88,7 @@
                                 <span class="font-bold text-lg tabular {{ $vehiculo->ganancia() >= 0 ? 'text-green-700' : 'text-red-700' }}">
                                     {{ dinero($vehiculo->ganancia()) }}
                                 </span>
-                                <span class="text-xs text-slate-400 block sm:inline sm:ms-2">
+                                <span class="text-xs text-slate-500 block sm:inline sm:ms-2">
                                     {{ __('(venta :venta − compra :compra − gastos :gastos)', ['venta' => dinero($venta->precio_venta), 'compra' => dinero($vehiculo->precio_compra), 'gastos' => dinero($vehiculo->totalGastos())]) }}
                                 </span>
                             </div>
@@ -118,18 +118,18 @@
              la sección de estados (gestor-estado.blade.php). El margen va en
              línea y no como clase de Tailwind para no tener que recompilar
              los estilos: deja espacio a la barra superior fija al desplazar. --}}
-        <div id="formulario-venta" class="tarjeta p-4 sm:p-6 border-t-4 border-t-blue-600" style="scroll-margin-top: 5rem">
+        <div id="formulario-venta" class="tarjeta p-4 sm:p-6 border-t-4 border-t-marca-morado" style="scroll-margin-top: 5rem">
             <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                <x-icono nombre="dinero" clase="w-5 h-5 text-blue-600" /> {{ __('Registrar venta') }}
+                <x-icono nombre="dinero" clase="w-5 h-5 text-marca-morado-claro" /> {{ __('Registrar venta') }}
             </h3>
             <p class="mt-1 text-sm text-slate-500">
-                {!! __('Al guardar, el vehículo pasará a <span class="font-semibold text-blue-700">Vendido</span> y el registro quedará bloqueado (solo Admin podrá editarlo).') !!}
+                {!! __('Al guardar, el vehículo pasará a <span class="font-semibold text-marca-morado-claro">Vendido</span> y el registro quedará bloqueado (solo Admin podrá editarlo).') !!}
             </p>
 
             @if ($vehiculo->precio_sugerido !== null)
-                <p class="mt-3 inline-flex items-center gap-2 text-sm bg-blue-50 border border-blue-200 text-blue-800 rounded-xl px-3.5 py-2">
+                <p class="mt-3 inline-flex items-center gap-2 text-sm bg-marca-dorado/10 border border-marca-dorado/30 text-marca-dorado rounded-xl px-3.5 py-2">
                     <x-icono nombre="etiqueta" clase="w-4 h-4" />
-                    {{ __('Precio sugerido:') }} <span class="font-bold tabular">{{ dinero($vehiculo->precio_sugerido) }}</span>
+                    {{ __('Precio de catálogo:') }} <span class="font-bold tabular">{{ dinero($vehiculo->precio_sugerido) }}</span>
                 </p>
             @endif
 

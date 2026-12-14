@@ -4,8 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Ajustes propios de Forte Towing
+    | Ajustes propios de la app
     |--------------------------------------------------------------------------
+    |
+    | El archivo se llama "forte" porque la app nació como Forte Towing (hoy
+    | The Underground Auto): se lee como config('forte.*') en varios lugares.
     |
     | Todo lo que el código necesita en tiempo de ejecución vive acá y no en
     | env() suelto: cuando se cachea la configuración (obligatorio en
@@ -45,5 +48,12 @@ return [
     | recuerda la instrucción.
     */
     'forzar_https' => (bool) env('FORZAR_HTTPS', false),
+
+    /*
+    | Número de WhatsApp del negocio para el botón del catálogo público: con
+    | código de país, sin "+" ni espacios (se limpian igual). Vacío: el botón
+    | no se muestra (ver enlaceWhatsapp() en app/Support/helpers.php).
+    */
+    'whatsapp' => (string) env('WHATSAPP_NUMERO', ''),
 
 ];

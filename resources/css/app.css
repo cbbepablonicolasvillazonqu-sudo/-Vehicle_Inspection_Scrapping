@@ -12,7 +12,7 @@
 
     body {
         /* Fondo con un sutil degradado para dar profundidad sin distraer. */
-        @apply bg-slate-100 text-slate-800 antialiased;
+        @apply bg-marca-negro text-white antialiased;
     }
 
     /* Tipografía con números tabulares: montos y millas alineados en columnas. */
@@ -28,7 +28,7 @@
     }
 
     .tarjeta-interactiva {
-        @apply tarjeta transition duration-150 hover:shadow-md hover:border-blue-300 active:scale-[0.99];
+        @apply tarjeta transition duration-150 hover:shadow-md hover:border-marca-morado/40 active:scale-[0.99];
     }
 
     /* Insignia / chip de estado. El color lo aporta cada enum. */
@@ -43,8 +43,9 @@
                disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98];
     }
 
+    /* Morado de marca: blanco encima da 6.1:1. */
     .btn-primario {
-        @apply btn bg-blue-700 text-white shadow-sm shadow-blue-700/20 hover:bg-blue-800 focus:ring-blue-500;
+        @apply btn bg-marca-morado text-white shadow-sm shadow-marca-morado/20 hover:bg-marca-morado-hover focus:ring-marca-morado;
     }
 
     .btn-secundario {
@@ -62,11 +63,97 @@
     /* Campos de formulario coherentes. */
     .campo {
         @apply block w-full rounded-xl border-slate-300 text-base shadow-sm
-               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30;
+               focus:border-marca-morado focus:ring-2 focus:ring-marca-morado/30;
+    }
+
+    /* Etiqueta de un campo de formulario (<x-input-label>). */
+    .etiqueta-campo {
+        @apply block font-medium text-sm text-slate-700 mb-1;
+    }
+
+    /* Enlace de texto con el morado de marca. */
+    .enlace {
+        @apply font-medium text-marca-morado hover:text-marca-morado-hover;
+    }
+
+    /* Mensaje de error de un campo (<x-input-error>) y aviso de estado
+       (<x-auth-session-status>): clases propias para poder aclararlos
+       dentro del tema oscuro, donde el rojo y el verde 600 no se leen. */
+    .error-campo {
+        @apply text-red-600;
+    }
+
+    .estado-ok {
+        @apply text-green-600;
     }
 
     /* Etiqueta de sección (encabezados pequeños en mayúsculas). */
     .etiqueta-seccion {
         @apply text-xs font-semibold text-slate-500 uppercase tracking-wide;
+    }
+
+    /*
+     * Tema oscuro de marca: catálogo público, login y panel del personal (la
+     * clase va en el <body> de layouts/publico, guest y app). El panel además
+     * lleva `tema-panel`, que traduce sus utilidades claras (ver
+     * tailwind.tema-panel.js).
+     */
+    .tema-oscuro {
+        @apply bg-marca-negro text-white;
+        /* Controles nativos (desplegables, flechas de número) también oscuros. */
+        color-scheme: dark;
+    }
+
+    .tema-oscuro .tarjeta {
+        @apply bg-marca-superficie border-marca-borde shadow-none;
+    }
+
+    .tema-oscuro .tarjeta-interactiva {
+        @apply hover:border-marca-morado/70 hover:shadow-lg hover:shadow-marca-morado/10;
+    }
+
+    .tema-oscuro .campo {
+        @apply bg-marca-negro border-marca-borde text-white placeholder:text-marca-plata/60
+               focus:border-marca-morado-claro focus:ring-marca-morado/40;
+    }
+
+    .tema-oscuro option {
+        @apply bg-marca-superficie text-white;
+    }
+
+    .tema-oscuro .btn {
+        @apply focus:ring-offset-marca-negro;
+    }
+
+    .tema-oscuro .btn-primario {
+        @apply shadow-marca-morado/30 focus:ring-marca-morado-claro;
+    }
+
+    .tema-oscuro .btn-peligro {
+        @apply bg-red-500/10 text-red-300 border-red-500/40 hover:bg-red-500/20 focus:ring-red-400;
+    }
+
+    .tema-oscuro .btn-secundario {
+        @apply bg-transparent text-white border-marca-borde hover:bg-white/5 focus:ring-marca-plata/50;
+    }
+
+    .tema-oscuro .etiqueta-campo {
+        @apply text-marca-plata;
+    }
+
+    .tema-oscuro .enlace {
+        @apply text-marca-morado-claro hover:text-white;
+    }
+
+    .tema-oscuro .etiqueta-seccion {
+        @apply text-marca-plata;
+    }
+
+    .tema-oscuro .error-campo {
+        @apply text-red-400;
+    }
+
+    .tema-oscuro .estado-ok {
+        @apply text-green-400;
     }
 }

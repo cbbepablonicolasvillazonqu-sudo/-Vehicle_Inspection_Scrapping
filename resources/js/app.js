@@ -33,3 +33,12 @@ document.addEventListener('livewire:init', () => {
 window.addEventListener('livewire-upload-error', () => {
     avisarError(window.avisos?.subidaFallida ?? 'No se pudo subir el archivo');
 });
+
+// La página offline (guardada por el service worker) elige su idioma con esto.
+try {
+    if (document.documentElement.lang) {
+        localStorage.setItem('idioma-ui', document.documentElement.lang);
+    }
+} catch (e) {
+    // Navegación privada sin almacenamiento: la página offline queda en su idioma.
+}

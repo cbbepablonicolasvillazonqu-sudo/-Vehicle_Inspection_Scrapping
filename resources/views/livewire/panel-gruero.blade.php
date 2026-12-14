@@ -7,7 +7,7 @@
             </span>
             <div>
                 <h2 class="font-bold text-lg text-slate-800 leading-tight">{{ __('Hola') }}, {{ auth()->user()->name }} 👋</h2>
-                <p class="text-sm text-slate-500">{{ auth()->user()->nombreRol() }} · Forte Towing</p>
+                <p class="text-sm text-slate-500">{{ auth()->user()->nombreRol() }} · {{ config('app.name') }}</p>
             </div>
         </div>
 
@@ -45,7 +45,7 @@
                     <div class="p-4 flex flex-wrap items-center gap-3" wire:key="pr-{{ $vehiculo->id }}">
                         <div class="min-w-0 flex-1">
                             <a href="{{ route('vehiculos.ficha', $vehiculo) }}" wire:navigate
-                               class="font-semibold text-slate-900 hover:text-blue-700 block truncate">
+                               class="font-semibold text-slate-900 hover:text-marca-morado block truncate">
                                 {{ $vehiculo->nombreCompleto() }}
                             </a>
                             <p class="text-xs text-slate-500 font-mono truncate">{{ $vehiculo->vin }}</p>
@@ -99,7 +99,7 @@
                 @endforelse
 
                 @if ($recogidosTotal > $recogidos->count())
-                    <p class="p-3 text-center text-sm text-slate-400">
+                    <p class="p-3 text-center text-sm text-slate-500">
                         {{ __('y :n más', ['n' => $recogidosTotal - $recogidos->count()]) }}
                     </p>
                 @endif
@@ -119,7 +119,7 @@
                     <div class="p-4 flex flex-wrap items-center gap-3" wire:key="jp-{{ $vehiculo->id }}">
                         <div class="min-w-0 flex-1">
                             <a href="{{ route('vehiculos.ficha', $vehiculo) }}" wire:navigate
-                               class="font-semibold text-slate-900 hover:text-blue-700 block truncate">
+                               class="font-semibold text-slate-900 hover:text-marca-morado block truncate">
                                 {{ $vehiculo->nombreCompleto() }}
                             </a>
                             <p class="text-xs text-amber-700">

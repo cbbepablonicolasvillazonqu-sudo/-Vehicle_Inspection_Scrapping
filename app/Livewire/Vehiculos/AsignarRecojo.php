@@ -50,7 +50,8 @@ class AsignarRecojo extends Component
             // Solo enlaces de Google Maps, para evitar URLs arbitrarias.
             'ubicacion_origen_url' => [
                 'required', 'url', 'max:2048',
-                'regex:/^https:\/\/([a-z0-9-]+\.)*(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i',
+                // Anclado al dominio completo: "google.com.evil.example/maps" no pasa.
+                'regex:/^https:\/\/([a-z0-9-]+\.)*(google\.(com|[a-z]{2})(\.[a-z]{2})?\/maps|maps\.app\.goo\.gl\/|goo\.gl\/maps)/i',
             ],
             'asignado_a' => [
                 'required',

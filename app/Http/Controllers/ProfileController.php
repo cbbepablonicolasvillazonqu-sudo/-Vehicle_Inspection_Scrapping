@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,13 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+
+        // Igual que en Usuarios: sin un admin nadie gestiona cuentas ni ve
+        // las ganancias, y solo se arreglaría por consola.
+        if ($user->hasRole('admin') && User::role('admin')->count() <= 1) {
+            return Redirect::route('profile.edit')
+                ->withErrors(['password' => __('No puedes eliminar al último administrador')], 'userDeletion');
+        }
 
         Auth::logout();
 

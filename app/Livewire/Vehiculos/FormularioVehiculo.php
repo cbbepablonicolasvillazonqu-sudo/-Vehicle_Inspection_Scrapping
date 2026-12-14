@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Vehiculos;
 
+use App\Enums\ColorVehiculo;
 use App\Enums\EstadoTitulo;
+use App\Enums\EstadoVehiculo;
 use App\Enums\UbicacionDestino;
 use App\Models\Vehicle;
 use App\Models\VehiclePhoto;
@@ -35,6 +37,9 @@ class FormularioVehiculo extends Component
 
     public string $millas = '';
 
+    /** Opcional: lo muestra y lo filtra el catálogo público. */
+    public string $color = '';
+
     public string $precio_compra = '';
 
     public string $fecha_compra = '';
@@ -59,6 +64,7 @@ class FormularioVehiculo extends Component
             $this->anio = (string) $vehiculo->anio;
             $this->vin = $vehiculo->vin;
             $this->millas = (string) ($vehiculo->millas ?? '');
+            $this->color = $vehiculo->color?->value ?? '';
             $this->precio_compra = (string) ($vehiculo->precio_compra ?? '');
             $this->fecha_compra = $vehiculo->fecha_compra?->format('Y-m-d') ?? now()->format('Y-m-d');
             $this->ubicacion_destino = $vehiculo->ubicacion_destino?->value ?? '';
@@ -79,6 +85,7 @@ class FormularioVehiculo extends Component
             // Compartidas con la ficha; ver Vehicle::reglasVin().
             'vin' => Vehicle::reglasVin(),
             'millas' => ['required', 'integer', 'min:0', 'max:2000000'],
+            'color' => ['nullable', Rule::enum(ColorVehiculo::class)],
             'precio_compra' => ['required', 'numeric', 'min:0', 'max:9999999'],
             'fecha_compra' => ['required', 'date', 'before_or_equal:today'],
             'ubicacion_destino' => ['required', Rule::enum(UbicacionDestino::class)],
@@ -127,6 +134,7 @@ class FormularioVehiculo extends Component
         $this->vin = strtoupper(trim($this->vin));
         $datos = $this->validate();
         $datos['notas'] = filled($datos['notas'] ?? null) ? $datos['notas'] : null;
+        $datos['color'] = filled($datos['color'] ?? null) ? $datos['color'] : null;
 
         $foto = $datos['foto'] ?? null;
         unset($datos['foto']);
@@ -162,7 +170,7 @@ class FormularioVehiculo extends Component
 
         $vehiculo = Vehicle::create($datos + [
             'created_by' => auth()->id(),
-            'estado' => \App\Enums\EstadoVehiculo::Comprado,
+            'estado' => EstadoVehiculo::Comprado,
         ]);
 
         app(ServicioEstadoVehiculo::class)->registrarEstadoInicial(auth()->user(), $vehiculo);
@@ -218,6 +226,7 @@ class FormularioVehiculo extends Component
     {
         return view('livewire.vehiculos.formulario-vehiculo', [
             'ubicaciones' => UbicacionDestino::opciones(),
+            'colores' => ColorVehiculo::opciones(),
             'titulos' => EstadoTitulo::opciones(),
             'fotoActual' => $this->fotoActual(),
             'vinRepetido' => Vehicle::conMismoVin($this->vin, auth()->user(), $this->vehiculo?->id),

@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Enums\EstadoVehiculo;
+use App\Livewire\Vehiculos\FormularioVehiculo;
 use App\Livewire\Vehiculos\GestorGastos;
+use App\Livewire\Vehiculos\GestorVenta;
 use App\Models\User;
 use App\Models\Vehicle;
 use Database\Seeders\RolesYPermisosSeeder;
@@ -140,7 +142,7 @@ class FotosTest extends TestCase
         $admin = $this->usuarioConRol('admin');
 
         Livewire::actingAs($admin)
-            ->test(\App\Livewire\Vehiculos\FormularioVehiculo::class)
+            ->test(FormularioVehiculo::class)
             ->set('marca', 'Toyota')
             ->set('modelo', 'Corolla')
             ->set('anio', '2015')
@@ -166,7 +168,7 @@ class FotosTest extends TestCase
         // borraba) a la anterior; ahora las fotos son una galería que completan
         // todos los usuarios, y borrarla se llevaría el trabajo de los demás.
         Livewire::actingAs($admin)
-            ->test(\App\Livewire\Vehiculos\FormularioVehiculo::class, ['vehiculo' => $vehiculo])
+            ->test(FormularioVehiculo::class, ['vehiculo' => $vehiculo])
             ->assertSet('marca', 'Toyota')
             ->set('foto', UploadedFile::fake()->image('nueva.jpg'))
             ->call('guardar')
@@ -186,7 +188,7 @@ class FotosTest extends TestCase
 
         // 1) El Admin carga la foto oficial del vehículo.
         Livewire::actingAs($admin)
-            ->test(\App\Livewire\Vehiculos\FormularioVehiculo::class)
+            ->test(FormularioVehiculo::class)
             ->set('marca', 'Toyota')
             ->set('modelo', 'Corolla')
             ->set('anio', '2015')
@@ -256,7 +258,7 @@ class FotosTest extends TestCase
     {
         // Sin llamar a guardar(): el error tiene que salir apenas se elige.
         Livewire::actingAs($this->usuarioConRol('admin'))
-            ->test(\App\Livewire\Vehiculos\FormularioVehiculo::class)
+            ->test(FormularioVehiculo::class)
             ->set('foto', UploadedFile::fake()->create('documento.pdf', 100, 'application/pdf'))
             ->assertHasErrors(['foto']);
     }
@@ -264,7 +266,7 @@ class FotosTest extends TestCase
     public function test_foto_invalida_no_crea_el_vehiculo(): void
     {
         Livewire::actingAs($this->usuarioConRol('admin'))
-            ->test(\App\Livewire\Vehiculos\FormularioVehiculo::class)
+            ->test(FormularioVehiculo::class)
             ->set($this->datosVehiculo())
             ->set('foto', UploadedFile::fake()->create('malicioso.exe', 50))
             ->call('guardar')
@@ -276,7 +278,7 @@ class FotosTest extends TestCase
     public function test_una_foto_valida_sigue_sin_dar_errores(): void
     {
         Livewire::actingAs($this->usuarioConRol('admin'))
-            ->test(\App\Livewire\Vehiculos\FormularioVehiculo::class)
+            ->test(FormularioVehiculo::class)
             ->set($this->datosVehiculo())
             ->set('foto', UploadedFile::fake()->image('frente.jpg'))
             ->assertHasNoErrors()
@@ -291,7 +293,7 @@ class FotosTest extends TestCase
         $vehiculo = Vehicle::factory()->enEstado(EstadoVehiculo::Publicado)->create();
 
         Livewire::actingAs($this->usuarioConRol('vendedor'))
-            ->test(\App\Livewire\Vehiculos\GestorVenta::class, ['vehiculo' => $vehiculo])
+            ->test(GestorVenta::class, ['vehiculo' => $vehiculo])
             ->set('contrato', UploadedFile::fake()->create('contrato.exe', 50))
             ->assertHasErrors(['contrato']);
     }

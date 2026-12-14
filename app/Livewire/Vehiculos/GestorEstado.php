@@ -31,7 +31,9 @@ class GestorEstado extends Component
 
     public function cambiarEstado(string $estado): void
     {
-        $nuevo = EstadoVehiculo::from($estado);
+        // El valor llega del navegador: uno inventado es un 404, no un 500.
+        $nuevo = EstadoVehiculo::tryFrom($estado);
+        abort_if($nuevo === null, 404);
 
         app(ServicioEstadoVehiculo::class)->cambiar(
             auth()->user(),
