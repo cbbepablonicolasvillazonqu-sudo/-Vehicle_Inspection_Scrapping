@@ -1,15 +1,15 @@
 {
-    "name": "Forte Towing — Vehicle inventory",
-    "short_name": "Forte Towing",
-    "description": "Forte Towing vehicle inventory management: purchases, repairs, sales and junk cars.",
+    "name": "The Underground Auto — Vehicle inventory",
+    "short_name": "Underground",
+    "description": "The Underground Auto vehicle inventory management: purchases, repairs, sales and junk cars.",
     "lang": "en",
     "dir": "ltr",
     "start_url": "/panel",
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#0f172a",
-    "theme_color": "#1e3a8a",
+    "background_color": "#0B0B0F",
+    "theme_color": "#0B0B0F",
     "icons": [
         {
             "src": "/iconos/icono-192.png",

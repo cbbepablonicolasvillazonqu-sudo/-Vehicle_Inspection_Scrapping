@@ -1,15 +1,15 @@
 {
-    "name": "Forte Towing — Inventario de vehículos",
-    "short_name": "Forte Towing",
-    "description": "Gestión del inventario de vehículos de Forte Towing: compras, reparaciones, ventas y desguace.",
+    "name": "The Underground Auto — Inventario de vehículos",
+    "short_name": "Underground",
+    "description": "Gestión del inventario de vehículos de The Underground Auto: compras, reparaciones, ventas y desguace.",
     "lang": "es",
     "dir": "ltr",
     "start_url": "/panel",
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#0f172a",
-    "theme_color": "#1e3a8a",
+    "background_color": "#0B0B0F",
+    "theme_color": "#0B0B0F",
     "icons": [
         {
             "src": "/iconos/icono-192.png",

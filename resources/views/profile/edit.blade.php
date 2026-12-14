@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-bold text-lg text-slate-800 leading-tight flex items-center gap-2">
-            <x-icono nombre="usuario" clase="w-6 h-6 text-blue-600" /> {{ __('Mi perfil') }}
+            <x-icono nombre="usuario" clase="w-6 h-6 text-marca-morado" /> {{ __('Mi perfil') }}
         </h2>
     </x-slot>
 

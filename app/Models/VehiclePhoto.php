@@ -66,4 +66,22 @@ class VehiclePhoto extends Model
             ? route('archivos.foto', ['foto' => $this, 'tam' => 'mini'], absolute: false)
             : $this->url();
     }
+
+    /**
+     * URL pública, para el catálogo: responde sin sesión, pero solo si el
+     * vehículo está en el catálogo y la foto no es de un gasto
+     * (ArchivoController::fotoCatalogo).
+     */
+    public function urlCatalogo(): string
+    {
+        return route('catalogo.foto', $this, absolute: false);
+    }
+
+    /** La versión chica de urlCatalogo(), para las tarjetas y miniaturas. */
+    public function urlMiniaturaCatalogo(): string
+    {
+        return $this->ruta_miniatura
+            ? route('catalogo.foto', ['foto' => $this, 'tam' => 'mini'], absolute: false)
+            : $this->urlCatalogo();
+    }
 }

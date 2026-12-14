@@ -3,6 +3,7 @@
 namespace App\Livewire\Vehiculos;
 
 use App\Enums\EstadoVehiculo;
+use App\Livewire\Concerns\FiltrosEnLaUrl;
 use App\Models\Vehicle;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Layout;
@@ -19,13 +20,14 @@ use Livewire\WithPagination;
 #[Title('Vehículos')]
 class ListaVehiculos extends Component
 {
-    use AuthorizesRequests, WithPagination;
+    use AuthorizesRequests, FiltrosEnLaUrl, WithPagination;
 
+    // Sin tipo a propósito: ver FiltrosEnLaUrl ("?buscar[]=x" daba error 500).
     #[Url(as: 'buscar', except: '')]
-    public string $busqueda = '';
+    public $busqueda = '';
 
     #[Url(as: 'estado', except: '')]
-    public string $filtroEstado = '';
+    public $filtroEstado = '';
 
     /** true cuando se incrusta dentro del panel (evita duplicar el padding). */
     public bool $embebido = false;
@@ -33,6 +35,7 @@ class ListaVehiculos extends Component
     public function mount(): void
     {
         $this->authorize('viewAny', Vehicle::class);
+        $this->sanearFiltros();
 
         // La tarjeta del panel y los enlaces viejos llegan con ?estado=publicado,
         // que ya no es una opción del filtro: sin esto el desplegable diría

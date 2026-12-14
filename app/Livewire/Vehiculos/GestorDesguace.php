@@ -138,12 +138,8 @@ class GestorDesguace extends Component
         DB::transaction(function () {
             $desguace = $this->vehiculo->desguace;
 
-            $ultimoCambio = $this->vehiculo->historialEstados()
-                ->where('estado_nuevo', EstadoVehiculo::Desguace->value)
-                ->latest('id')
-                ->first();
-
-            $estadoPrevio = $ultimoCambio?->estado_anterior ?? EstadoVehiculo::Comprado;
+            $estadoPrevio = app(ServicioEstadoVehiculo::class)
+                ->estadoAntesDe($this->vehiculo, EstadoVehiculo::Desguace);
 
             app(ServicioAuditoria::class)->registrar($this->vehiculo, 'desguace_eliminado', [
                 'empresa' => $desguace->empresa,

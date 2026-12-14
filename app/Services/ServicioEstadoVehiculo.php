@@ -11,8 +11,8 @@ use Illuminate\Validation\ValidationException;
 /**
  * Reglas de negocio de las transiciones de estado por rol.
  *
- * - Admin: puede mover a cualquier estado (Vendido y Desguace solo mediante
- *   sus formularios, que capturan los datos de la operación).
+ * - Admin: puede mover a cualquier estado (Vendido, Desguace y En CAT solo
+ *   mediante sus formularios, que capturan los datos de la operación).
  * - Mecánico: Comprado → En reparación (él inicia la revisión/ingreso al
  *   taller) y En reparación ⇄ Listo para la venta.
  * - Vendedor: Listo ⇄ Publicado (Vendido se marca al registrar la venta).
@@ -38,9 +38,14 @@ class ServicioEstadoVehiculo
         }
 
         if ($usuario->hasRole('admin')) {
+            // En CAT tampoco va acá: solo se llega con "Enviar a CAT", que
+            // registra el catalizador. Sin eso quedaría un auto En CAT sin
+            // ningún catalizador anotado.
             return array_values(array_filter(
                 EstadoVehiculo::cases(),
-                fn (EstadoVehiculo $destino) => $destino !== $estado && ! $destino->esFinal(),
+                fn (EstadoVehiculo $destino) => $destino !== $estado
+                    && ! $destino->esFinal()
+                    && $destino !== EstadoVehiculo::EnCat,
             ));
         }
 
@@ -105,6 +110,22 @@ class ServicioEstadoVehiculo
                 'nota' => $nota,
             ], $usuario);
         });
+    }
+
+    /**
+     * El estado que tenía el vehículo antes de su último paso a $estado,
+     * según el historial. Sirve para deshacer: al eliminar el Junk car o el
+     * último catalizador, el auto vuelve a donde estaba. Sin historial (datos
+     * viejos), Comprado.
+     */
+    public function estadoAntesDe(Vehicle $vehiculo, EstadoVehiculo $estado): EstadoVehiculo
+    {
+        $ultimoCambio = $vehiculo->historialEstados()
+            ->where('estado_nuevo', $estado->value)
+            ->latest('id')
+            ->first();
+
+        return $ultimoCambio?->estado_anterior ?? EstadoVehiculo::Comprado;
     }
 
     /** Historial inicial al registrar un vehículo (→ Comprado). */

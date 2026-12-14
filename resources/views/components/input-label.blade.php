@@ -1,5 +1,6 @@
 @props(['value'])
 
-<label {{ $attributes->merge(['class' => 'block font-medium text-sm text-slate-700 mb-1']) }}>
+{{-- .etiqueta-campo (app.css) cambia de color dentro del tema oscuro del login. --}}
+<label {{ $attributes->merge(['class' => 'etiqueta-campo']) }}>
     {{ $value ?? $slot }}
 </label>

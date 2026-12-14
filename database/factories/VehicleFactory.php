@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\ColorVehiculo;
 use App\Enums\EstadoTitulo;
 use App\Enums\EstadoVehiculo;
 use App\Models\Vehicle;
@@ -32,6 +33,7 @@ class VehicleFactory extends Factory
             'anio' => $this->faker->numberBetween(2005, 2022),
             'vin' => self::vinAleatorio(),
             'millas' => $this->faker->numberBetween(30_000, 220_000),
+            'color' => $this->faker->randomElement(ColorVehiculo::cases()),
             'precio_compra' => $this->faker->randomFloat(2, 500, 9500),
             'fecha_compra' => $this->faker->dateTimeBetween('-10 months', 'now')->format('Y-m-d'),
             'estado_titulo' => $this->faker->randomElement(EstadoTitulo::cases()),

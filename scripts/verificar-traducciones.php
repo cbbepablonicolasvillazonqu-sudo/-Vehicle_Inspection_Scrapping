@@ -44,7 +44,7 @@ $directorios = [
 $carpetasDeInterfaz = ['/app/Livewire', '/app/Enums', '/app/Exports', '/app/Services', '/app/Models', '/app/Http'];
 
 // Literales legítimos que el detector confundiría con texto de interfaz.
-$permitidos = ['Forte Towing'];
+$permitidos = ['Forte Towing', 'The Underground Auto'];
 
 function archivos(string $dir, string $extension): array
 {

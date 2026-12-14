@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CatalizadoresExport;
 use App\Exports\GananciasExport;
 use App\Exports\VehiculosExport;
 use Illuminate\Http\Request;
@@ -20,8 +21,8 @@ class ExportController extends Controller
 
         $export = new VehiculosExport(
             $request->user(),
-            (string) $request->query('buscar', ''),
-            (string) $request->query('estado', ''),
+            self::texto($request, 'buscar'),
+            self::texto($request, 'estado'),
             $formato,
         );
 
@@ -39,9 +40,13 @@ class ExportController extends Controller
      */
     public function ganancias(Request $request)
     {
-        $mes = (string) $request->query('mes', now()->format('Y-m'));
+        $mes = self::texto($request, 'mes');
 
-        if (! preg_match('/^\d{4}-\d{2}$/', $mes)) {
+        // Igual que en la pantalla del reporte: vacío o inválido es el mes actual.
+        $valido = preg_match('/^(\d{4})-(\d{2})$/', $mes, $partes)
+            && checkdate((int) $partes[2], 1, (int) $partes[1]);
+
+        if (! $valido) {
             $mes = now()->format('Y-m');
         }
 
@@ -49,5 +54,31 @@ class ExportController extends Controller
             new GananciasExport($mes),
             __('ganancias')."-{$mes}.xlsx",
         );
+    }
+
+    /**
+     * Registro completo de catalizadores (solo Admin, protegido por ruta). El
+     * nombre del archivo lo arma el servidor.
+     */
+    public function catalizadores(Request $request)
+    {
+        abort_unless($request->user()->can('gestionar catalizadores'), 403);
+
+        return Excel::download(
+            new CatalizadoresExport,
+            __('catalizadores').'-'.now()->format('Y-m-d').'.xlsx',
+        );
+    }
+
+    /**
+     * Un parámetro de la URL como texto. Antes se hacía (string) $valor, y con
+     * "?buscar[]=x" llegaba un arreglo: PHP avisa "Array to string conversion",
+     * Laravel lo convierte en excepción y la descarga daba error 500.
+     */
+    private static function texto(Request $request, string $clave): string
+    {
+        $valor = $request->query($clave);
+
+        return is_string($valor) ? $valor : '';
     }
 }

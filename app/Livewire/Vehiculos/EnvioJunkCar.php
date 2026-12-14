@@ -3,6 +3,7 @@
 namespace App\Livewire\Vehiculos;
 
 use App\Enums\EstadoVehiculo;
+use App\Livewire\Concerns\FiltrosEnLaUrl;
 use App\Models\ScrapRecord;
 use App\Models\Vehicle;
 use App\Services\ServicioAuditoria;
@@ -24,13 +25,14 @@ use Livewire\WithPagination;
 #[Title('Enviar a Junk car')]
 class EnvioJunkCar extends Component
 {
-    use WithPagination;
+    use FiltrosEnLaUrl, WithPagination;
 
+    // Sin tipo a propósito: ver FiltrosEnLaUrl ("?q[]=x" daba error 500).
     #[Url(as: 'q')]
-    public string $buscar = '';
+    public $buscar = '';
 
     #[Url]
-    public string $estado = '';
+    public $estado = '';
 
     /** @var array<int, int> IDs seleccionados */
     public array $seleccion = [];
@@ -38,6 +40,7 @@ class EnvioJunkCar extends Component
     public function mount(): void
     {
         abort_unless(auth()->user()->can('enviar a junk'), 403);
+        $this->sanearFiltros();
     }
 
     public function updatedBuscar(): void

@@ -49,7 +49,7 @@ class FichaVehiculo extends Component
         $datos = $this->validate(
             ['precioSugerido' => ['nullable', 'numeric', 'min:0', 'max:9999999']],
             [],
-            ['precioSugerido' => __('precio de venta sugerido')],
+            ['precioSugerido' => __('precio de venta')],
         );
 
         $anterior = $this->vehiculo->precio_sugerido;
@@ -65,7 +65,7 @@ class FichaVehiculo extends Component
         ]);
 
         $this->dispatch('vehiculo-actualizado');
-        $this->dispatch('notificar', mensaje: __('Precio sugerido guardado'));
+        $this->dispatch('notificar', mensaje: __('Precio de venta guardado'));
     }
 
     public function eliminar(): mixed

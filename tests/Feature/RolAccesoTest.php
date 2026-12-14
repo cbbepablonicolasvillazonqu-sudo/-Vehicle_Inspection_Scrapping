@@ -6,6 +6,7 @@ use App\Livewire\Dashboard;
 use App\Models\User;
 use Database\Seeders\RolesYPermisosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class RolAccesoTest extends TestCase
@@ -56,7 +57,7 @@ class RolAccesoTest extends TestCase
     public function test_las_tarjetas_del_panel_cambian_segun_el_rol(): void
     {
         $claves = function (string $rol) {
-            $panel = \Livewire\Livewire::actingAs($this->usuarioConRol($rol))->test(Dashboard::class);
+            $panel = Livewire::actingAs($this->usuarioConRol($rol))->test(Dashboard::class);
 
             return collect($panel->viewData('tarjetas'))->pluck('clave')->all();
         };

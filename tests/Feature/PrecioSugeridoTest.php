@@ -64,9 +64,9 @@ class PrecioSugeridoTest extends TestCase
         $this->actingAs($vendedor)
             ->get("/vehiculos/{$vehiculo->id}")
             ->assertOk()
-            ->assertSee('Precio de venta sugerido')
+            ->assertSee('Precio de venta (catálogo)')
             ->assertSee('$4,500.00')
-            ->assertSee('Precio sugerido:');
+            ->assertSee('Precio de catálogo:');
 
         // Pero no puede fijarlo.
         Livewire::actingAs($vendedor)

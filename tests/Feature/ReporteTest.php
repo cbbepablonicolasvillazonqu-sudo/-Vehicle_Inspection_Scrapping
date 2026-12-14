@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Enums\EstadoVehiculo;
+use App\Livewire\Admin\ReporteGanancias;
+use App\Livewire\Dashboard;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Services\ServicioRentabilidad;
 use Database\Seeders\RolesYPermisosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class ReporteTest extends TestCase
@@ -221,8 +224,8 @@ class ReporteTest extends TestCase
     {
         $this->junkSinMonto(900);
 
-        \Livewire\Livewire::actingAs($this->usuarioConRol('admin'))
-            ->test(\App\Livewire\Dashboard::class)
+        Livewire::actingAs($this->usuarioConRol('admin'))
+            ->test(Dashboard::class)
             ->assertViewHas('finanzas', fn ($f) => $f['pendientes'] === 1);
     }
 
@@ -231,8 +234,8 @@ class ReporteTest extends TestCase
         $this->vehiculoVendido(2000, 500, 4000, now()->format('Y-m-d'));
         $this->junkSinMonto(900);
 
-        \Livewire\Livewire::actingAs($this->usuarioConRol('admin'))
-            ->test(\App\Livewire\Admin\ReporteGanancias::class)
+        Livewire::actingAs($this->usuarioConRol('admin'))
+            ->test(ReporteGanancias::class)
             ->assertViewHas('salidas', fn ($s) => $s->count() === 1)
             ->assertViewHas('pendientes', fn ($p) => $p->count() === 1)
             ->assertViewHas('totalMes', 1500.0)

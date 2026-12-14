@@ -107,9 +107,10 @@ class FotosYDocumentosTest extends TestCase
 
         $html = $this->actingAs($admin)->get("/vehiculos/{$vehiculo->id}")->assertOk()->getContent();
 
-        // Uno para las fotos y otro para los documentos. Sin capture, en
-        // Android un campo que acepta PDF abre el gestor de archivos y no la cámara.
-        $this->assertSame(2, substr_count($html, 'capture="environment"'));
+        // Uno para las fotos, otro para los documentos y otro para la foto
+        // del catalizador (Enviar a CAT, solo Admin). Sin capture, en Android
+        // un campo que acepta PDF abre el gestor de archivos y no la cámara.
+        $this->assertSame(3, substr_count($html, 'capture="environment"'));
         $this->assertStringContainsString('accept="image/*,application/pdf"', $html);
     }
 
