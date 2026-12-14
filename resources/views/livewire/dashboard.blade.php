@@ -17,8 +17,8 @@
                 'slate' => ['ring' => 'hover:ring-slate-300', 'chip' => 'bg-slate-100 text-slate-600', 'num' => 'text-slate-900'],
                 'yellow' => ['ring' => 'hover:ring-yellow-300', 'chip' => 'bg-yellow-100 text-yellow-700', 'num' => 'text-yellow-700'],
                 'green' => ['ring' => 'hover:ring-green-300', 'chip' => 'bg-green-100 text-green-700', 'num' => 'text-green-600'],
-                'sky' => ['ring' => 'hover:ring-sky-300', 'chip' => 'bg-sky-100 text-sky-700', 'num' => 'text-sky-600'],
-                'blue' => ['ring' => 'hover:ring-blue-300', 'chip' => 'bg-blue-100 text-blue-700', 'num' => 'text-blue-700'],
+                'sky' => ['ring' => 'hover:ring-marca-dorado/50', 'chip' => 'bg-marca-dorado/15 text-marca-dorado', 'num' => 'text-marca-dorado'],
+                'blue' => ['ring' => 'hover:ring-marca-morado/60', 'chip' => 'bg-marca-morado/20 text-marca-morado-claro', 'num' => 'text-marca-morado-claro'],
                 'gray' => ['ring' => 'hover:ring-gray-300', 'chip' => 'bg-gray-200 text-gray-600', 'num' => 'text-gray-600'],
             ];
         @endphp
@@ -42,7 +42,7 @@
         {{-- Finanzas (solo Admin) --}}
         @if ($finanzas)
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-800 to-slate-900 text-white shadow-md">
+                <div class="rounded-2xl p-5 bg-gradient-to-br from-marca-morado-hover/40 to-marca-superficie ring-1 ring-marca-morado/30 text-white shadow-md">
                     <div class="flex items-center gap-2 text-slate-300 text-sm">
                         <x-icono nombre="archivo" clase="w-4 h-4" />
                         {{ __('Total invertido en inventario actual') }}

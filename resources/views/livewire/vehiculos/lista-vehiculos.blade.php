@@ -97,7 +97,7 @@
 
                         @if ($vehiculo->precio_sugerido !== null && ! $vehiculo->estado->esFinal())
                             <div class="mt-0.5 text-sm text-slate-600 tabular">
-                                {{ __('Precio:') }} <span class="font-bold text-marca-dorado-oscuro">{{ dinero($vehiculo->precio_sugerido) }}</span>
+                                {{ __('Precio:') }} <span class="font-bold text-marca-dorado">{{ dinero($vehiculo->precio_sugerido) }}</span>
                             </div>
                         @endif
                     </div>

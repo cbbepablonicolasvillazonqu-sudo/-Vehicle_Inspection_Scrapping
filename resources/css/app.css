@@ -12,7 +12,7 @@
 
     body {
         /* Fondo con un sutil degradado para dar profundidad sin distraer. */
-        @apply bg-slate-100 text-slate-800 antialiased;
+        @apply bg-marca-negro text-white antialiased;
     }
 
     /* Tipografía con números tabulares: montos y millas alineados en columnas. */
@@ -93,9 +93,10 @@
     }
 
     /*
-     * Tema oscuro de marca: solo el catálogo público y el login (la clase va
-     * en el <body> de layouts/publico y layouts/guest). El panel del personal
-     * sigue claro: estas reglas no lo alcanzan.
+     * Tema oscuro de marca: catálogo público, login y panel del personal (la
+     * clase va en el <body> de layouts/publico, guest y app). El panel además
+     * lleva `tema-panel`, que traduce sus utilidades claras (ver
+     * tailwind.tema-panel.js).
      */
     .tema-oscuro {
         @apply bg-marca-negro text-white;
@@ -126,6 +127,10 @@
 
     .tema-oscuro .btn-primario {
         @apply shadow-marca-morado/30 focus:ring-marca-morado-claro;
+    }
+
+    .tema-oscuro .btn-peligro {
+        @apply bg-red-500/10 text-red-300 border-red-500/40 hover:bg-red-500/20 focus:ring-red-400;
     }
 
     .tema-oscuro .btn-secundario {

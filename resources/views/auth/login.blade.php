@@ -55,7 +55,7 @@
                         ['Admin', 'admin@fortetowing.com', 'bg-purple-500/10 text-purple-200 hover:bg-purple-500/20 ring-purple-400/30'],
                         ['Gruero', 'gruero@fortetowing.com', 'bg-orange-500/10 text-orange-200 hover:bg-orange-500/20 ring-orange-400/30'],
                         ['Mecánico', 'taller@fortetowing.com', 'bg-yellow-500/10 text-yellow-200 hover:bg-yellow-500/20 ring-yellow-400/30'],
-                        ['Vendedor', 'ventas@fortetowing.com', 'bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 ring-blue-400/30'],
+                        ['Vendedor', 'ventas@fortetowing.com', 'bg-teal-500/10 text-teal-200 hover:bg-teal-500/20 ring-teal-400/30'],
                     ] as [$rol, $correo, $clase])
                         <button type="button"
                                 @click="email = '{{ $correo }}'; password = 'password'"

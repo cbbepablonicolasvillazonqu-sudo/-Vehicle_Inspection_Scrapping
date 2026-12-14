@@ -12,22 +12,16 @@
     ])->where('ver', true);
 @endphp
 
-<nav x-data="{ open: false }" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+<nav x-data="{ open: false }" class="sticky top-0 z-40 bg-marca-negro/90 backdrop-blur border-b border-marca-morado/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5" aria-label="{{ __('Panel') }}">
-                        {{-- La "U" del logo es plateada: va sobre una baldosa negra. --}}
-                        <span class="grid place-items-center w-10 h-10 rounded-xl bg-marca-negro ring-1 ring-marca-morado/40 shadow-sm shadow-marca-morado/30">
-                            <x-application-logo class="h-7 w-auto" />
-                        </span>
-                        {{-- Entre 1024 y 1535 px el nombre no entra junto a los 7 enlaces
-                             del Admin y su nombre de usuario: queda la baldosa del logo. --}}
-                        <span class="hidden sm:block lg:hidden 2xl:block font-extrabold text-slate-800 tracking-tight leading-none">
-                            {{ config('app.name') }}
-                        </span>
+                        {{-- Logo completo de la marca (fondo negro, igual que la barra). --}}
+                        <img src="{{ asset('marca/logo.webp') }}" alt="{{ config('app.name') }}"
+                             width="960" height="415" class="h-14 w-auto">
                     </a>
                 </div>
 
@@ -117,7 +111,7 @@
 </nav>
 
 {{-- Barra de navegación inferior fija (solo móvil) — estilo app nativa --}}
-<nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-elevada"
+<nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-marca-negro/95 backdrop-blur border-t border-marca-morado/30 shadow-elevada"
      style="padding-bottom: env(safe-area-inset-bottom);">
     <div class="grid h-16" style="grid-template-columns: repeat({{ max($enlaces->count(), 1) }}, minmax(0, 1fr));">
         @foreach ($enlaces as $e)
@@ -125,10 +119,10 @@
             <a href="{{ route($e['ruta']) }}"
                @class([
                    'flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition',
-                   'text-marca-morado' => $activo,
-                   'text-slate-500' => ! $activo,
+                   'text-marca-dorado' => $activo,
+                   'text-marca-plata' => ! $activo,
                ])>
-                <span @class(['grid place-items-center w-10 h-7 rounded-full transition', 'bg-marca-morado/10' => $activo])>
+                <span @class(['grid place-items-center w-10 h-7 rounded-full transition', 'bg-marca-morado/25' => $activo])>
                     <x-icono :nombre="$e['icono']" clase="w-6 h-6" />
                 </span>
                 {{ $e['corto'] ?? $e['texto'] }}

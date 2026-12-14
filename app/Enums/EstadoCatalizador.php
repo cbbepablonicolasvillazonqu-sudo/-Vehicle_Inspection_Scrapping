@@ -24,7 +24,7 @@ enum EstadoCatalizador: string
     {
         return match ($this) {
             self::Guardado => 'bg-teal-100 text-teal-800 ring-1 ring-teal-300',
-            self::Vendido => 'bg-blue-100 text-blue-800 ring-1 ring-blue-300',
+            self::Vendido => 'bg-marca-morado/20 text-marca-morado-claro ring-1 ring-marca-morado/50',
         };
     }
 

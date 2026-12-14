@@ -114,7 +114,7 @@
                                     <div class="text-xs text-slate-500 font-mono">{{ $salida['vehiculo']->vin }}</div>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <span class="chip {{ $salida['tipo'] === 'Venta' ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700' }}">
+                                    <span class="chip {{ $salida['tipo'] === 'Venta' ? 'bg-marca-morado/20 text-marca-morado-claro' : 'bg-slate-200 text-slate-700' }}">
                                         {{ __($salida['tipo']) }}
                                     </span>
                                 </td>

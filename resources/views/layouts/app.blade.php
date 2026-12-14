@@ -25,14 +25,14 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans antialiased tema-oscuro tema-panel">
         {{-- pb-24 en móvil deja aire para la barra de navegación inferior fija --}}
-        <div class="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/60 pb-24 lg:pb-10">
+        <div class="min-h-screen bg-marca-negro pb-24 lg:pb-10">
             @include('layouts.navigation')
 
             <!-- Encabezado de página -->
             @isset($header)
-                <header class="bg-white/80 backdrop-blur border-b border-slate-200">
+                <header class="bg-marca-negro/80 backdrop-blur border-b border-marca-borde">
                     <div class="max-w-7xl mx-auto py-4 px-4 sm:py-6 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
@@ -76,7 +76,7 @@
              x-transition:leave-end="opacity-0 translate-y-4"
              class="fixed bottom-24 sm:bottom-6 inset-x-0 flex justify-center z-[60] px-4 pointer-events-none" style="display: none;">
             <div class="text-white text-base font-medium px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5"
-                 :class="tipo === 'error' ? 'bg-red-600' : 'bg-slate-900'">
+                 :class="tipo === 'error' ? 'bg-red-600' : 'bg-marca-superficie ring-1 ring-marca-morado/50'">
                 <span x-show="tipo === 'error'" class="text-lg leading-none" aria-hidden="true">⚠</span>
                 <span x-show="tipo !== 'error'"><x-icono nombre="check" clase="w-5 h-5 text-green-400" /></span>
                 <span x-text="mensaje"></span>

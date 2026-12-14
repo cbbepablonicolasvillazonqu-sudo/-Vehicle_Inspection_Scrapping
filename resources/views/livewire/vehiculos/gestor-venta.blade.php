@@ -1,10 +1,10 @@
 <div>
     @if ($venta)
         {{-- Venta cerrada --}}
-        <div class="tarjeta p-4 sm:p-6 border-t-4 border-t-blue-600">
+        <div class="tarjeta p-4 sm:p-6 border-t-4 border-t-marca-morado">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <x-icono nombre="dinero" clase="w-5 h-5 text-blue-600" /> {{ __('Venta') }}
+                    <x-icono nombre="dinero" clase="w-5 h-5 text-marca-morado-claro" /> {{ __('Venta') }}
                 </h3>
 
                 @if ($this->puedeEditarCerrada() && ! $editando)
@@ -118,16 +118,16 @@
              la sección de estados (gestor-estado.blade.php). El margen va en
              línea y no como clase de Tailwind para no tener que recompilar
              los estilos: deja espacio a la barra superior fija al desplazar. --}}
-        <div id="formulario-venta" class="tarjeta p-4 sm:p-6 border-t-4 border-t-blue-600" style="scroll-margin-top: 5rem">
+        <div id="formulario-venta" class="tarjeta p-4 sm:p-6 border-t-4 border-t-marca-morado" style="scroll-margin-top: 5rem">
             <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                <x-icono nombre="dinero" clase="w-5 h-5 text-blue-600" /> {{ __('Registrar venta') }}
+                <x-icono nombre="dinero" clase="w-5 h-5 text-marca-morado-claro" /> {{ __('Registrar venta') }}
             </h3>
             <p class="mt-1 text-sm text-slate-500">
-                {!! __('Al guardar, el vehículo pasará a <span class="font-semibold text-blue-700">Vendido</span> y el registro quedará bloqueado (solo Admin podrá editarlo).') !!}
+                {!! __('Al guardar, el vehículo pasará a <span class="font-semibold text-marca-morado-claro">Vendido</span> y el registro quedará bloqueado (solo Admin podrá editarlo).') !!}
             </p>
 
             @if ($vehiculo->precio_sugerido !== null)
-                <p class="mt-3 inline-flex items-center gap-2 text-sm bg-blue-50 border border-blue-200 text-blue-800 rounded-xl px-3.5 py-2">
+                <p class="mt-3 inline-flex items-center gap-2 text-sm bg-marca-dorado/10 border border-marca-dorado/30 text-marca-dorado rounded-xl px-3.5 py-2">
                     <x-icono nombre="etiqueta" clase="w-4 h-4" />
                     {{ __('Precio de catálogo:') }} <span class="font-bold tabular">{{ dinero($vehiculo->precio_sugerido) }}</span>
                 </p>

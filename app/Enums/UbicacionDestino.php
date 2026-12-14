@@ -21,7 +21,7 @@ enum UbicacionDestino: string
     public function colorBadge(): string
     {
         return match ($this) {
-            self::Oficina1Aldi => 'bg-indigo-100 text-indigo-800',
+            self::Oficina1Aldi => 'bg-marca-morado/20 text-marca-morado-claro',
             self::CasaHugo => 'bg-amber-100 text-amber-800',
         };
     }

@@ -1,5 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
+import temaPanel from './tailwind.tema-panel.js';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -41,5 +42,5 @@ export default {
         },
     },
 
-    plugins: [forms],
+    plugins: [forms, temaPanel],
 };

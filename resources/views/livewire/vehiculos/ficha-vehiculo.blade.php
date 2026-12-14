@@ -142,7 +142,7 @@
 
                     <div>
                         <dt class="text-slate-500 text-xs">{{ __('Precio de venta (catálogo)') }}</dt>
-                        <dd class="font-semibold tabular {{ $vehiculo->precio_sugerido !== null ? 'text-marca-dorado-oscuro' : 'text-slate-300' }}">
+                        <dd class="font-semibold tabular {{ $vehiculo->precio_sugerido !== null ? 'text-marca-dorado' : 'text-slate-300' }}">
                             {{ $vehiculo->precio_sugerido !== null ? dinero($vehiculo->precio_sugerido) : __('Sin definir') }}
                         </dd>
                     </div>
