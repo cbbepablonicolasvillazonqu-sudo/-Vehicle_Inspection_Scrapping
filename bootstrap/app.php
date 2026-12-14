@@ -1,8 +1,15 @@
 <?php
 
+use App\Http\Middleware\CabecerasSeguridad;
+use App\Http\Middleware\EstablecerIdioma;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
+use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,10 +24,21 @@ return Application::configure(basePath: dirname(__DIR__))
         //
         // No es una lista de IP a propósito: Hostinger no publica las de su
         // CDN, y una lista equivocada deja la app sin detectar el HTTPS (y sin
-        // HSTS). Lo que esto permite falsear es la IP del cliente, que solo se
-        // usa en el límite de intentos del login, y ese límite tiene además un
-        // tope por correo que no depende de la IP (LoginRequest).
-        $middleware->trustProxies(at: '*');
+        // HSTS). '*' confía solo en quien se conecta (el CDN), y la IP del
+        // cliente sale del último valor de X-Forwarded-For, el que agrega el
+        // CDN: a través del CDN no se puede falsear. Sí se podría llegando al
+        // servidor sin pasar por el CDN; esa IP la usan el límite del login
+        // (que además tiene un tope por correo, LoginRequest) y el de las
+        // fotos del catálogo público.
+        //
+        // X-Forwarded-Prefix queda fuera: la app no vive en una subcarpeta, y
+        // confiar en él dejaba ensuciar todas las URLs que genera (incluido el
+        // enlace de restablecer la contraseña).
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR
+            | Request::HEADER_X_FORWARDED_HOST
+            | Request::HEADER_X_FORWARDED_PORT
+            | Request::HEADER_X_FORWARDED_PROTO
+            | Request::HEADER_X_FORWARDED_AWS_ELB);
 
         // Como se confía en todos los proxies, hay que acotar qué host se
         // acepta: sin esto cualquiera puede falsear la cabecera Host y
@@ -31,16 +49,21 @@ return Application::configure(basePath: dirname(__DIR__))
         // Fija el idioma (es/en) en cada petición web según la preferencia
         // del usuario o de la sesión, y agrega las cabeceras de seguridad.
         $middleware->web(append: [
-            \App\Http\Middleware\EstablecerIdioma::class,
-            \App\Http\Middleware\CabecerasSeguridad::class,
+            EstablecerIdioma::class,
+            CabecerasSeguridad::class,
         ]);
+
+        // Los dos corren antes de resolver los modelos de la URL: un 404 por un
+        // vehículo inexistente sale en el idioma del usuario y con las cabeceras.
+        $middleware->prependToPriorityList(SubstituteBindings::class, EstablecerIdioma::class);
+        $middleware->prependToPriorityList(SubstituteBindings::class, CabecerasSeguridad::class);
 
         // Middleware de roles y permisos (Spatie Laravel-Permission).
         // Protegen rutas y componentes Livewire de página completa.
         $middleware->alias([
-            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
-            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+            'role' => RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
+            'role_or_permission' => RoleOrPermissionMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

@@ -10,6 +10,7 @@ use App\Services\ServicioFotos;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 
 /**
@@ -25,7 +26,7 @@ class GestorGastos extends Component
 
     public Vehicle $vehiculo;
 
-    /** @var array<int, \Livewire\Features\SupportFileUploads\TemporaryUploadedFile> */
+    /** @var array<int, TemporaryUploadedFile> */
     public array $fotos = [];
 
     public ?int $gastoId = null;
@@ -91,7 +92,9 @@ class GestorGastos extends Component
     {
         $usuario = auth()->user();
 
-        if (! $usuario->can('registrar gastos')) {
+        // Se vuelve a mirar si ve el auto: con la ficha abierta, el auto pudo
+        // pasar a un estado que este rol ya no ve (En CAT, Vendido).
+        if (! $usuario->can('registrar gastos') || ! $this->vehiculo->fresh()?->esVisiblePara($usuario)) {
             return false;
         }
 
