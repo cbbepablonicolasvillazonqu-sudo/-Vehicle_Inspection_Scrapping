@@ -306,8 +306,10 @@ class ArchivosPrivadosTest extends TestCase
     {
         $sw = file_get_contents(public_path('sw.js'));
 
-        // v4: al activarse borra la v3, que tenía fotos de /storage guardadas.
-        $this->assertStringContainsString("const CACHE = 'forte-towing-v4';", $sw);
+        // Caché nueva: al activarse borra las anteriores (la v3 tenía fotos de
+        // /storage guardadas; la v4, los íconos de Forte Towing; underground-auto-v1,
+        // la página offline en un solo idioma).
+        $this->assertStringContainsString("const CACHE = 'underground-auto-v2';", $sw);
 
         // Los archivos se dejan pasar antes de la regla de assets: una foto
         // pedida por <img> es de tipo "image" y si no se guardaría igual.

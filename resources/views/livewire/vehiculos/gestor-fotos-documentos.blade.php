@@ -1,6 +1,6 @@
 <div class="tarjeta p-4 sm:p-6">
     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-        <x-icono nombre="camara" clase="w-5 h-5 text-slate-400" /> {{ __('Fotos, VIN y documentos') }}
+        <x-icono nombre="camara" clase="w-5 h-5 text-slate-500" /> {{ __('Fotos, VIN y documentos') }}
     </h3>
 
     {{-- VIN: lo puede corregir cualquiera que vea la ficha; en un registro
@@ -39,8 +39,8 @@
                     <x-icono nombre="mas" clase="w-4 h-4" /> {{ __('Elegir de la galería') }}
                 </label>
             </div>
-            <p class="text-xs text-slate-400 mt-2">{{ __('Máx. 5 fotos, 10 MB c/u') }}</p>
-            <p class="text-sm text-blue-700 font-medium mt-2" wire:loading wire:target="nuevasFotos">{{ __('Cargando archivos…') }}</p>
+            <p class="text-xs text-slate-500 mt-2">{{ __('Máx. 5 fotos, 10 MB c/u') }}</p>
+            <p class="text-sm text-marca-morado font-medium mt-2" wire:loading wire:target="nuevasFotos">{{ __('Cargando archivos…') }}</p>
         </div>
 
         <x-input-error :messages="$errors->get('nuevasFotos')" class="mt-2" />
@@ -57,7 +57,7 @@
                         </a>
 
                         @if ($foto->id === $portadaId)
-                            <span class="absolute bottom-0 inset-x-0 bg-blue-700/90 text-white text-[10px] text-center py-0.5">{{ __('Portada') }}</span>
+                            <span class="absolute bottom-0 inset-x-0 bg-marca-morado/90 text-white text-[10px] text-center py-0.5">{{ __('Portada') }}</span>
                         @elseif ($this->puedeModificar())
                             <button type="button" wire:click="marcarPortada({{ $foto->id }})"
                                     class="absolute top-1 left-1 bg-slate-900/70 text-white rounded-full w-6 h-6 grid place-items-center text-xs font-bold"
@@ -93,8 +93,8 @@
                     <x-icono nombre="archivo" clase="w-4 h-4" /> {{ __('Subir archivo') }}
                 </label>
             </div>
-            <p class="text-xs text-slate-400 mt-2">{{ __('Foto o PDF, máx. 10 MB') }}</p>
-            <p class="text-sm text-blue-700 font-medium mt-2" wire:loading wire:target="nuevosDocumentos">{{ __('Cargando archivos…') }}</p>
+            <p class="text-xs text-slate-500 mt-2">{{ __('Foto o PDF, máx. 10 MB') }}</p>
+            <p class="text-sm text-marca-morado font-medium mt-2" wire:loading wire:target="nuevosDocumentos">{{ __('Cargando archivos…') }}</p>
         </div>
 
         <x-input-error :messages="$errors->get('nuevosDocumentos')" class="mt-2" />
@@ -104,13 +104,13 @@
             <ul class="mt-3 divide-y divide-slate-100">
                 @foreach ($archivos as $documento)
                     <li class="py-2.5 flex items-center gap-3 text-sm" wire:key="documento-{{ $documento->id }}">
-                        <x-icono nombre="archivo" clase="w-5 h-5 shrink-0 text-slate-400" />
+                        <x-icono nombre="archivo" clase="w-5 h-5 shrink-0 text-slate-500" />
                         <div class="min-w-0 flex-1">
                             <a href="{{ $documento->url() }}" target="_blank" rel="noopener"
-                               class="font-semibold text-blue-700 hover:underline">
+                               class="font-semibold text-marca-morado hover:underline">
                                 {{ $documento->esPdf() ? __('Ver PDF') : __('Ver foto') }}
                             </a>
-                            <div class="text-xs text-slate-400 truncate">
+                            <div class="text-xs text-slate-500 truncate">
                                 {{ $documento->nombre_original ?? '—' }} · {{ $documento->usuario?->name ?? '—' }} · {{ $documento->created_at->format('d/m/Y') }}
                             </div>
                         </div>

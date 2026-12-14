@@ -1,6 +1,6 @@
 <div class="max-w-4xl mx-auto">
     <div class="flex items-center gap-3 mb-5">
-        <a href="{{ route('vehiculos.index') }}" wire:navigate class="btn-secundario btn-sm">
+        <a href="{{ route('vehiculos.index') }}" wire:navigate class="btn-secundario btn-sm" aria-label="{{ __('Volver') }}">
             <x-icono nombre="flecha-izq" clase="w-4 h-4" />
         </a>
         <div>
@@ -13,15 +13,15 @@
     <div class="tarjeta p-4 mb-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2 relative">
-                <x-icono nombre="buscar" clase="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type="search" wire:model.live.debounce.250ms="buscar" class="campo w-full ps-10 pe-10"
+                <x-icono nombre="buscar" clase="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                <input type="search" wire:model.live.debounce.250ms="buscar" aria-label="{{ __('Buscar') }}" class="campo w-full ps-10 pe-10"
                        placeholder="{{ __('Buscar por marca, modelo, VIN o año…') }}">
                 <span wire:loading wire:target="buscar"
-                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-blue-700">
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-marca-morado">
                     {{ __('Buscando…') }}
                 </span>
             </div>
-            <select wire:model.live="estado" class="campo w-full">
+            <select wire:model.live="estado" class="campo w-full" aria-label="{{ __('Filtrar por estado') }}">
                 <option value="">{{ __('Todos los estados') }}</option>
                 @foreach ($estados as $valor => $etiqueta)
                     <option value="{{ $valor }}">{{ $etiqueta }}</option>
@@ -64,7 +64,7 @@
     <div class="tarjeta divide-y divide-slate-100">
         @if ($vehiculos->count())
             <label class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-t-2xl cursor-pointer">
-                <input type="checkbox" class="rounded border-slate-300 text-blue-700 focus:ring-blue-500"
+                <input type="checkbox" class="rounded border-slate-300 text-marca-morado focus:ring-marca-morado"
                        wire:click="alternarPagina({{ json_encode($idsPagina) }})"
                        @checked(count(array_diff($idsPagina, $seleccion)) === 0)>
                 <span class="text-sm font-semibold text-slate-600">{{ __('Seleccionar todos los de esta página') }}</span>
@@ -74,7 +74,7 @@
         @forelse ($vehiculos as $vehiculo)
             <label class="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 cursor-pointer" wire:key="junk-{{ $vehiculo->id }}">
                 <input type="checkbox" value="{{ $vehiculo->id }}" wire:model.live="seleccion"
-                       class="rounded border-slate-300 text-blue-700 focus:ring-blue-500">
+                       class="rounded border-slate-300 text-marca-morado focus:ring-marca-morado">
                 <div class="min-w-0 flex-1">
                     <p class="font-semibold text-slate-800 truncate">{{ $vehiculo->nombreCompleto() }}</p>
                     <p class="text-xs text-slate-500 font-mono truncate">{{ $vehiculo->vin }}</p>

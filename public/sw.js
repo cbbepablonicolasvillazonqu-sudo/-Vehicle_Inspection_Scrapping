@@ -1,5 +1,5 @@
 /**
- * Service Worker de Forte Towing (PWA).
+ * Service Worker de The Underground Auto (PWA).
  *
  * Estrategia:
  *  - Navegaciones: red primero; si no hay conexión → página /offline.
@@ -11,10 +11,12 @@
  *    antes): son privados y en un celular compartido seguirían ahí después
  *    de cerrar sesión.
  *
- * La v4 existe para borrar la v3, que guardaba fotos de /storage: al
- * activarse, este SW elimina toda caché con otro nombre.
+ * Al activarse, este SW elimina toda caché con otro nombre. Así se fue la
+ * v3 de Forte Towing, que guardaba fotos de /storage, y así se va la v4:
+ * el cambio de nombre (logo, íconos y manifiestos nuevos) exige soltar los
+ * íconos guardados en los celulares.
  */
-const CACHE = 'forte-towing-v4';
+const CACHE = 'underground-auto-v2';
 
 const PRECACHE = [
     '/offline',
@@ -50,7 +52,10 @@ self.addEventListener('fetch', (evento) => {
     // Archivos de los usuarios: directo a la red, sin caché. Va antes que la
     // regla de assets porque una foto pedida por <img> es de tipo "image" y
     // si no la guardaría igual. El navegador ya la revalida con el servidor.
-    if (url.pathname.startsWith('/archivos/') || url.pathname.startsWith('/storage/')) {
+    // Las del catálogo público tampoco: un auto vendido sale del catálogo y
+    // sus fotos no deben quedar guardadas en el celular.
+    if (url.pathname.startsWith('/archivos/') || url.pathname.startsWith('/storage/')
+        || url.pathname.startsWith('/catalogo/fotos/')) {
         return;
     }
 
@@ -88,3 +93,4 @@ self.addEventListener('fetch', (evento) => {
         );
     }
 });
+

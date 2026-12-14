@@ -1,7 +1,7 @@
 <div class="tarjeta p-4 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-            <x-icono nombre="dinero" clase="w-5 h-5 text-slate-400" /> {{ __('Gastos') }}
+            <x-icono nombre="dinero" clase="w-5 h-5 text-slate-500" /> {{ __('Gastos') }}
             <span class="ms-1 text-sm font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-full tabular">
                 {{ __('Total: :monto', ['monto' => dinero($total)]) }}
             </span>
@@ -50,14 +50,14 @@
             @if ($this->puedeSubirFotos())
                 <div class="sm:col-span-2">
                     <x-input-label :value="__('Fotos del gasto')" />
-                    <div class="relative rounded-2xl border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 transition p-5 text-center mt-1">
+                    <div class="relative rounded-2xl border-2 border-dashed border-slate-300 hover:border-marca-morado/60 hover:bg-marca-morado/5 transition p-5 text-center mt-1">
                         <input type="file" wire:model="fotos" multiple accept="image/*"
                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                aria-label="{{ __('Elegir fotos') }}">
-                        <x-icono nombre="camara" clase="w-8 h-8 mx-auto text-slate-400" />
+                        <x-icono nombre="camara" clase="w-8 h-8 mx-auto text-slate-500" />
                         <p class="mt-2 text-sm font-semibold text-slate-700">{{ __('Toca para elegir fotos o arrástralas aquí') }}</p>
-                        <p class="text-xs text-slate-400 mt-0.5">{{ __('Máx. 5 fotos, 10 MB c/u') }}</p>
-                        <p class="text-sm text-blue-700 font-medium mt-2" wire:loading wire:target="fotos">{{ __('Cargando archivos…') }}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">{{ __('Máx. 5 fotos, 10 MB c/u') }}</p>
+                        <p class="text-sm text-marca-morado font-medium mt-2" wire:loading wire:target="fotos">{{ __('Cargando archivos…') }}</p>
                     </div>
 
                     <x-input-error :messages="$errors->get('fotos')" class="mt-2" />
@@ -74,7 +74,7 @@
                                     @if ($urlPrevia)
                                         <img src="{{ $urlPrevia }}" class="w-full h-full object-cover" alt="">
                                     @else
-                                        <div class="grid place-items-center w-full h-full text-slate-400">
+                                        <div class="grid place-items-center w-full h-full text-slate-500">
                                             <x-icono nombre="sin-foto" clase="w-6 h-6" />
                                         </div>
                                     @endif
@@ -109,7 +109,7 @@
                             <span class="chip {{ $gasto->categoria->colorChip() }}">{{ $gasto->categoria->etiqueta() }}</span>
                             <span class="font-medium text-slate-900 truncate">{{ $gasto->descripcion }}</span>
                         </div>
-                        <div class="text-xs text-slate-400 mt-0.5">
+                        <div class="text-xs text-slate-500 mt-0.5">
                             {{ $gasto->fecha->format('d/m/Y') }} · {{ $gasto->usuario?->name ?? '—' }}
                         </div>
                     </div>
@@ -119,7 +119,7 @@
                     <span class="font-bold text-slate-900 text-lg tabular">{{ dinero($gasto->monto) }}</span>
 
                     @if (auth()->user()->hasRole('admin') || ($gasto->user_id === auth()->id() && $this->puedeRegistrar()))
-                        <button wire:click="editar({{ $gasto->id }})" class="p-2 text-blue-700 hover:bg-blue-50 rounded-lg" aria-label="{{ __('Editar') }}">
+                        <button wire:click="editar({{ $gasto->id }})" class="p-2 text-marca-morado hover:bg-marca-morado/10 rounded-lg" aria-label="{{ __('Editar') }}">
                             <x-icono nombre="editar" clase="w-4 h-4" />
                         </button>
                         <button wire:click="eliminar({{ $gasto->id }})"
@@ -144,7 +144,7 @@
                             @if (auth()->user()->hasRole('admin') || ($foto->user_id === auth()->id() && $this->puedeSubirFotos()))
                                 <button wire:click="eliminarFoto({{ $foto->id }})"
                                         wire:confirm="{{ __('¿Eliminar esta foto?') }}"
-                                        class="absolute top-0.5 right-0.5 bg-slate-900/60 hover:bg-red-600 text-white rounded-full w-6 h-6 grid place-items-center opacity-0 group-hover:opacity-100 transition"
+                                        class="absolute top-0.5 right-0.5 bg-slate-900/60 hover:bg-red-600 text-white rounded-full w-6 h-6 grid place-items-center [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition"
                                         aria-label="{{ __('Eliminar') }}">
                                     <x-icono nombre="basura" clase="w-3 h-3" />
                                 </button>

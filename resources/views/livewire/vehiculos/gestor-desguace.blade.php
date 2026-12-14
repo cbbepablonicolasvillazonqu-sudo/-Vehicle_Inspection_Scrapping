@@ -24,19 +24,19 @@
             @if (! $editando)
                 <dl class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 text-sm">
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Monto recibido') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Monto recibido') }}</dt>
                         <dd class="font-bold text-slate-900 text-lg tabular">{{ dinero($desguace->monto_recibido) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Fecha') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Fecha') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ $desguace->fecha->format('d/m/Y') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Empresa / lugar') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Empresa / lugar') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ $desguace->empresa }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-400 text-xs">{{ __('Registrado por') }}</dt>
+                        <dt class="text-slate-500 text-xs">{{ __('Registrado por') }}</dt>
                         <dd class="font-semibold text-slate-900">{{ $desguace->usuario?->name ?? '—' }}</dd>
                     </div>
 
@@ -47,7 +47,7 @@
                                 <span class="font-bold text-lg tabular {{ $vehiculo->ganancia() >= 0 ? 'text-green-700' : 'text-red-700' }}">
                                     {{ dinero($vehiculo->ganancia()) }}
                                 </span>
-                                <span class="text-xs text-slate-400 block sm:inline sm:ms-2">
+                                <span class="text-xs text-slate-500 block sm:inline sm:ms-2">
                                     {{ __('(recibido :recibido − compra :compra − gastos :gastos)', ['recibido' => dinero($desguace->monto_recibido), 'compra' => dinero($vehiculo->precio_compra), 'gastos' => dinero($vehiculo->totalGastos())]) }}
                                 </span>
                             </div>
@@ -71,12 +71,14 @@
         </div>
     @elseif ($this->puedeEnviar())
         {{-- Enviar a desguace (Admin) --}}
-        <div class="tarjeta p-4 sm:p-6 border-t-4 border-t-slate-500" x-data="{ abierto: false }">
+        {{-- El botón «Enviar a Junk car» de la sección de CAT lo abre (abrir-junk). --}}
+        <div id="formulario-junk" class="tarjeta p-4 sm:p-6 border-t-4 border-t-slate-500" style="scroll-margin-top: 5rem"
+             x-data="{ abierto: false }" x-on:abrir-junk.window="abierto = true">
             <button type="button" @click="abierto = !abierto" class="w-full flex items-center justify-between">
                 <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
                     <x-icono nombre="engranaje" clase="w-5 h-5 text-slate-500" /> {{ __('Enviar a Junk car (Admin)') }}
                 </h3>
-                <span class="text-slate-400 transition" :class="abierto && 'rotate-180'">▾</span>
+                <span class="text-slate-500 transition" :class="abierto && 'rotate-180'">▾</span>
             </button>
 
             <form wire:submit="registrar" x-show="abierto" x-collapse.duration.200ms style="display: none;"

@@ -169,11 +169,15 @@ return [
         'anio' => 'year',
         'vin' => 'VIN',
         'millas' => 'miles',
+        'color' => 'color',
+        'lugar' => 'location',
+        'tenia_catalizador_antes' => 'had a converter before',
+        'estado_catalizador' => 'catalytic converter status',
         'precio_compra' => 'purchase price',
-        'precio_sugerido' => 'suggested sale price',
+        'precio_sugerido' => 'sale price',
         'fecha_compra' => 'purchase date',
         'lugar_compra' => 'purchase location',
-        'estado_titulo' => 'title status',
+        'estado_titulo' => 'title',
         'estado' => 'status',
         'notas' => 'notes',
 
@@ -197,7 +201,7 @@ return [
         'fotos.*' => 'photo',
         'nota' => 'note',
         // Pickup and Junk car fields.
-        'ubicacion_destino' => 'where it is',
+        'ubicacion_destino' => 'drop-off location',
         'ubicacion_origen_url' => 'pickup location',
         'asignado_a' => 'assigned tow driver',
         'metodo_pago_gruero' => 'tow driver payment method',
@@ -222,10 +226,17 @@ return [
         'pago' => 'payment',
         'ubicacion' => 'location',
         'destino' => 'destination',
-        'titulacion' => 'title status',
+        'titulacion' => 'title',
         'catalizador' => 'catalytic converter',
         'gruero' => 'tow driver',
         'masivo' => 'bulk send',
+    ],
+
+    // Valor que muestran las reglas de fecha (before_or_equal:today).
+    'values' => [
+        'fecha' => ['today' => 'today'],
+        'fecha_compra' => ['today' => 'today'],
+        'fecha_venta' => ['today' => 'today'],
     ],
 
 ];

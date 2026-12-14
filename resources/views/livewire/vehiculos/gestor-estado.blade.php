@@ -1,6 +1,6 @@
 <div class="tarjeta p-4 sm:p-6">
     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-        <x-icono nombre="engranaje" clase="w-5 h-5 text-slate-400" /> {{ __('Estado del vehículo') }}
+        <x-icono nombre="engranaje" clase="w-5 h-5 text-slate-500" /> {{ __('Estado del vehículo') }}
     </h3>
 
     @php
@@ -68,7 +68,7 @@
                                 {{ $cambio->estado_nuevo->etiqueta() }}
                             @endif
                         </span>
-                        <div class="text-xs text-slate-400 mt-0.5">
+                        <div class="text-xs text-slate-500 mt-0.5">
                             {{ $cambio->usuario?->name ?? __('Sistema') }} · {{ $cambio->created_at->format('d/m/Y H:i') }}
                         </div>
                         @if ($cambio->nota)

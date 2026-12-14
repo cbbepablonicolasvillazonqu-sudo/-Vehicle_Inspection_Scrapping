@@ -1,11 +1,11 @@
 <x-guest-layout>
-    <h2 class="text-lg font-bold text-slate-800 mb-1">{{ __('Iniciar sesión') }}</h2>
-    <p class="text-sm text-slate-500 mb-5">{{ __('Accede a tu cuenta para gestionar el inventario.') }}</p>
+    <h2 class="text-lg font-bold text-white mb-1">{{ __('Iniciar sesión') }}</h2>
+    <p class="text-sm text-marca-plata mb-5">{{ __('Accede a tu cuenta para gestionar el inventario.') }}</p>
 
     <!-- Estado de la sesión -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}" x-data="{ email: '{{ old('email') }}', password: '' }">
+    <form method="POST" action="{{ route('login') }}" x-data="{ email: @js(old('email', '')), password: '' }">
         @csrf
 
         <!-- Correo electrónico -->
@@ -30,12 +30,12 @@
         <!-- Recordarme -->
         <div class="flex items-center justify-between mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-slate-300 text-blue-600 shadow-sm focus:ring-blue-500" name="remember">
-                <span class="ms-2 text-sm text-slate-600">{{ __('Recordarme') }}</span>
+                <input id="remember_me" type="checkbox" class="rounded border-marca-borde bg-marca-negro text-marca-morado shadow-sm focus:ring-marca-morado focus:ring-offset-marca-superficie" name="remember">
+                <span class="ms-2 text-sm text-marca-plata">{{ __('Recordarme') }}</span>
             </label>
 
             @if (Route::has('password.request'))
-                <a class="text-sm text-blue-700 hover:text-blue-900 hover:underline" href="{{ route('password.request') }}">
+                <a class="text-sm enlace hover:underline" href="{{ route('password.request') }}">
                     {{ __('¿Olvidaste tu contraseña?') }}
                 </a>
             @endif
@@ -48,14 +48,14 @@
         {{-- Acceso rápido de demostración: SOLO en entorno local (no aparece en producción).
              Rellena el formulario con un toque para evitar errores de tipeo en el celular. --}}
         @if (app()->environment('local'))
-            <div class="mt-6 pt-5 border-t border-slate-200">
+            <div class="mt-6 pt-5 border-t border-marca-borde">
                 <p class="etiqueta-seccion mb-2.5">{{ __('Cuentas de demostración (toca una)') }}</p>
                 <div class="grid grid-cols-2 gap-2">
                     @foreach ([
-                        ['Admin', 'admin@fortetowing.com', 'bg-purple-50 text-purple-800 hover:bg-purple-100 ring-purple-200'],
-                        ['Gruero', 'gruero@fortetowing.com', 'bg-orange-50 text-orange-800 hover:bg-orange-100 ring-orange-200'],
-                        ['Mecánico', 'taller@fortetowing.com', 'bg-yellow-50 text-yellow-800 hover:bg-yellow-100 ring-yellow-200'],
-                        ['Vendedor', 'ventas@fortetowing.com', 'bg-blue-50 text-blue-800 hover:bg-blue-100 ring-blue-200'],
+                        ['Admin', 'admin@fortetowing.com', 'bg-purple-500/10 text-purple-200 hover:bg-purple-500/20 ring-purple-400/30'],
+                        ['Gruero', 'gruero@fortetowing.com', 'bg-orange-500/10 text-orange-200 hover:bg-orange-500/20 ring-orange-400/30'],
+                        ['Mecánico', 'taller@fortetowing.com', 'bg-yellow-500/10 text-yellow-200 hover:bg-yellow-500/20 ring-yellow-400/30'],
+                        ['Vendedor', 'ventas@fortetowing.com', 'bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 ring-blue-400/30'],
                     ] as [$rol, $correo, $clase])
                         <button type="button"
                                 @click="email = '{{ $correo }}'; password = 'password'"
@@ -65,7 +65,7 @@
                         </button>
                     @endforeach
                 </div>
-                <p class="text-[11px] text-slate-400 mt-2.5">{{ __('Contraseña de todas:') }} <span class="font-mono font-semibold">password</span></p>
+                <p class="text-[11px] text-marca-plata/80 mt-2.5">{{ __('Contraseña de todas:') }} <span class="font-mono font-semibold">password</span></p>
             </div>
         @endif
     </form>

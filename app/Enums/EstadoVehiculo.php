@@ -7,6 +7,7 @@ namespace App\Enums;
  *
  * Colores acordados con el cliente:
  * amarillo = reparación, verde = listo, azul = vendido, gris = desguace.
+ * En CAT (se le sacó el catalizador) va en turquesa, que no choca con ninguno.
  */
 enum EstadoVehiculo: string
 {
@@ -16,6 +17,10 @@ enum EstadoVehiculo: string
     case Publicado = 'publicado';
     case Vendido = 'vendido';
     case Desguace = 'desguace';
+    // Se le sacó el catalizador ("Enviar a CAT"). Sale del catálogo, pero no
+    // es final: después puede ir a Junk car. Solo se llega desde el botón
+    // Enviar a CAT, que registra el catalizador (ver GestorCatalizador).
+    case EnCat = 'en_cat';
 
     public function etiqueta(): string
     {
@@ -30,6 +35,7 @@ enum EstadoVehiculo: string
             self::Publicado => 'Vendido',
             self::Vendido => 'Vendido',
             self::Desguace => 'Junk car',
+            self::EnCat => 'En CAT',
         });
     }
 
@@ -42,6 +48,7 @@ enum EstadoVehiculo: string
             self::Publicado => 'Vendido',
             self::Vendido => 'Vendido',
             self::Desguace => 'Junk car',
+            self::EnCat => 'En CAT',
         });
     }
 
@@ -55,6 +62,7 @@ enum EstadoVehiculo: string
             self::Publicado => 'bg-sky-100 text-sky-800 ring-1 ring-sky-300',
             self::Vendido => 'bg-blue-100 text-blue-800 ring-1 ring-blue-300',
             self::Desguace => 'bg-gray-200 text-gray-700 ring-1 ring-gray-400',
+            self::EnCat => 'bg-teal-100 text-teal-800 ring-1 ring-teal-300',
         };
     }
 
@@ -62,12 +70,13 @@ enum EstadoVehiculo: string
     public function colorBoton(): string
     {
         return match ($this) {
-            self::Comprado => 'bg-orange-600 hover:bg-orange-700',
-            self::EnReparacion => 'bg-yellow-500 hover:bg-yellow-600',
-            self::Listo => 'bg-green-600 hover:bg-green-700',
-            self::Publicado => 'bg-sky-600 hover:bg-sky-700',
+            self::Comprado => 'bg-orange-700 hover:bg-orange-800',
+            self::EnReparacion => 'bg-yellow-700 hover:bg-yellow-800',
+            self::Listo => 'bg-green-700 hover:bg-green-800',
+            self::Publicado => 'bg-sky-700 hover:bg-sky-800',
             self::Vendido => 'bg-blue-700 hover:bg-blue-800',
             self::Desguace => 'bg-gray-600 hover:bg-gray-700',
+            self::EnCat => 'bg-teal-700 hover:bg-teal-800',
         };
     }
 
@@ -81,6 +90,7 @@ enum EstadoVehiculo: string
             self::Publicado => 'bg-sky-500',
             self::Vendido => 'bg-blue-600',
             self::Desguace => 'bg-gray-500',
+            self::EnCat => 'bg-teal-500',
         };
     }
 

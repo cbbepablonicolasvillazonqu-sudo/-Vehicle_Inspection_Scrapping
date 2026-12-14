@@ -2,12 +2,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
         <div class="flex items-center gap-3">
-            <span class="grid place-items-center w-11 h-11 rounded-full bg-gradient-to-br from-blue-600 to-blue-800 text-white text-lg font-bold shrink-0">
+            <span class="grid place-items-center w-11 h-11 rounded-full bg-gradient-to-br from-marca-morado to-marca-morado-hover text-white text-lg font-bold shrink-0">
                 {{ mb_substr(auth()->user()->name, 0, 1) }}
             </span>
             <div>
                 <h2 class="font-bold text-lg text-slate-800 leading-tight">{{ __('Hola') }}, {{ auth()->user()->name }} 👋</h2>
-                <p class="text-sm text-slate-500">{{ auth()->user()->nombreRol() }} · Forte Towing</p>
+                <p class="text-sm text-slate-500">{{ auth()->user()->nombreRol() }} · {{ config('app.name') }}</p>
             </div>
         </div>
 
@@ -15,7 +15,7 @@
         @php
             $estilos = [
                 'slate' => ['ring' => 'hover:ring-slate-300', 'chip' => 'bg-slate-100 text-slate-600', 'num' => 'text-slate-900'],
-                'yellow' => ['ring' => 'hover:ring-yellow-300', 'chip' => 'bg-yellow-100 text-yellow-700', 'num' => 'text-yellow-600'],
+                'yellow' => ['ring' => 'hover:ring-yellow-300', 'chip' => 'bg-yellow-100 text-yellow-700', 'num' => 'text-yellow-700'],
                 'green' => ['ring' => 'hover:ring-green-300', 'chip' => 'bg-green-100 text-green-700', 'num' => 'text-green-600'],
                 'sky' => ['ring' => 'hover:ring-sky-300', 'chip' => 'bg-sky-100 text-sky-700', 'num' => 'text-sky-600'],
                 'blue' => ['ring' => 'hover:ring-blue-300', 'chip' => 'bg-blue-100 text-blue-700', 'num' => 'text-blue-700'],
@@ -48,7 +48,7 @@
                         {{ __('Total invertido en inventario actual') }}
                     </div>
                     <div class="text-3xl font-extrabold mt-2 tabular">{{ dinero($finanzas['invertido']) }}</div>
-                    <div class="text-xs text-slate-400 mt-1">{{ __('compra + gastos de vehículos activos') }}</div>
+                    <div class="text-xs text-slate-500 mt-1">{{ __('compra + gastos de vehículos activos') }}</div>
                 </div>
 
                 <div class="tarjeta p-5 border-l-4 {{ $finanzas['gananciaMes'] >= 0 ? 'border-l-green-500' : 'border-l-red-500' }}">
@@ -59,7 +59,7 @@
                     <div class="text-3xl font-extrabold mt-2 tabular {{ $finanzas['gananciaMes'] >= 0 ? 'text-green-700' : 'text-red-700' }}">
                         {{ dinero($finanzas['gananciaMes']) }}
                     </div>
-                    <a href="{{ route('reportes.ganancias') }}" class="text-xs text-blue-700 hover:underline mt-1 inline-flex items-center gap-1">
+                    <a href="{{ route('reportes.ganancias') }}" class="text-xs text-marca-morado hover:underline mt-1 inline-flex items-center gap-1">
                         {{ __('Ver reporte →') }}
                     </a>
                 </div>
@@ -72,7 +72,7 @@
                     <div class="text-3xl font-extrabold mt-2 tabular {{ $finanzas['gananciaAcumulada'] >= 0 ? 'text-green-700' : 'text-red-700' }}">
                         {{ dinero($finanzas['gananciaAcumulada']) }}
                     </div>
-                    <div class="text-xs text-slate-400 mt-1">{{ __('ventas + Junk car históricos') }}</div>
+                    <div class="text-xs text-slate-500 mt-1">{{ __('ventas + Junk car históricos') }}</div>
                     @if ($finanzas['pendientes'] > 0)
                         <a href="{{ route('reportes.ganancias') }}" wire:navigate
                            class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:underline">

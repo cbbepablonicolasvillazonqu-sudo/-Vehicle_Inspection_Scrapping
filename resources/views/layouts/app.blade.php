@@ -3,21 +3,23 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="robots" content="noindex, nofollow">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ isset($title) ? __($title).' · ' : '' }}{{ config('app.name', 'Forte Towing') }}</title>
+        <title>{{ isset($title) ? __($title).' · ' : '' }}{{ config('app.name', 'The Underground Auto') }}</title>
 
         <!-- PWA: instalable en la pantalla de inicio del celular.
              Hay un manifiesto por idioma porque el navegador lo pide SIN cookies:
              una ruta que lo generara no vería la sesión y saldría siempre en español. -->
         <link rel="manifest" href="{{ asset(app()->getLocale() === 'en' ? 'manifest.en.webmanifest' : 'manifest.webmanifest') }}">
-        <meta name="theme-color" content="#1e3a8a">
-        <link rel="icon" type="image/png" href="{{ asset('iconos/icono-192.png') }}">
+        <meta name="theme-color" content="#0B0B0F">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('iconos/favicon-32.png') }}">
+        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('iconos/icono-192.png') }}">
         <link rel="apple-touch-icon" href="{{ asset('iconos/apple-touch-icon.png') }}">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="apple-mobile-web-app-title" content="Forte Towing">
+        <meta name="apple-mobile-web-app-title" content="{{ config('app.name', 'The Underground Auto') }}">
 
         <!-- Scripts y estilos compilados -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])

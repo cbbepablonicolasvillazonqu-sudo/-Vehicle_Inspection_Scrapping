@@ -33,7 +33,7 @@
 <div>
     <x-input-label for="metodo_pago" :value="__('Método de pago')" />
     <select id="metodo_pago" wire:model="metodo_pago"
-            class="mt-1 block w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm text-base">
+            class="mt-1 block w-full border-gray-300 focus:border-marca-morado focus:ring-marca-morado rounded-md shadow-sm text-base">
         <option value="">{{ __('— Seleccionar —') }}</option>
         @foreach ($metodos as $valor => $etiqueta)
             <option value="{{ $valor }}">{{ $etiqueta }}</option>
@@ -65,7 +65,7 @@
                         <span class="block text-[10px] mt-1 truncate">{{ $contrato->getClientOriginalName() }}</span>
                     </div>
                 @else
-                    <a href="{{ $contratoGuardado }}" target="_blank" rel="noopener" class="text-center text-slate-500 px-2 hover:text-blue-700">
+                    <a href="{{ $contratoGuardado }}" target="_blank" rel="noopener" class="text-center text-slate-500 px-2 hover:text-marca-morado">
                         @if ($vehiculo->venta->contratoEsPdf())
                             <x-icono nombre="archivo" clase="w-8 h-8 mx-auto" />
                             <span class="block text-[10px] mt-1">{{ __('Ver contrato') }}</span>
@@ -83,16 +83,16 @@
             </div>
         @endif
 
-        <div class="relative flex-1 min-w-[200px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 transition p-5 text-center">
+        <div class="relative flex-1 min-w-[200px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-marca-morado/60 hover:bg-marca-morado/5 transition p-5 text-center">
             <input type="file" wire:model="contrato" accept="image/*,application/pdf"
                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                    aria-label="{{ __('Elegir contrato') }}">
-            <x-icono nombre="archivo" clase="w-8 h-8 mx-auto text-slate-400" />
+            <x-icono nombre="archivo" clase="w-8 h-8 mx-auto text-slate-500" />
             <p class="mt-2 text-sm font-semibold text-slate-700">
                 {{ $contratoGuardado ? __('Toca para cambiar el contrato') : __('Toca para subir el contrato o arrástralo aquí') }}
             </p>
-            <p class="text-xs text-slate-400 mt-0.5">{{ __('Foto o PDF, máx. 10 MB') }}</p>
-            <p class="text-sm text-blue-700 font-medium mt-2" wire:loading wire:target="contrato">{{ __('Cargando archivo…') }}</p>
+            <p class="text-xs text-slate-500 mt-0.5">{{ __('Foto o PDF, máx. 10 MB') }}</p>
+            <p class="text-sm text-marca-morado font-medium mt-2" wire:loading wire:target="contrato">{{ __('Cargando archivo…') }}</p>
         </div>
     </div>
 
@@ -102,6 +102,6 @@
 <div class="sm:col-span-2">
     <x-input-label for="notas_venta" :value="__('Notas')" />
     <textarea id="notas_venta" rows="2" wire:model="notas"
-              class="mt-1 block w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-md shadow-sm text-base"></textarea>
+              class="mt-1 block w-full border-gray-300 focus:border-marca-morado focus:ring-marca-morado rounded-md shadow-sm text-base"></textarea>
     <x-input-error :messages="$errors->get('notas')" class="mt-2" />
 </div>

@@ -1,12 +1,12 @@
 <div class="tarjeta p-4 sm:p-6">
     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-        <x-icono nombre="llave-inglesa" clase="w-5 h-5 text-slate-400" /> {{ __('Recojo') }}
+        <x-icono nombre="llave-inglesa" clase="w-5 h-5 text-slate-500" /> {{ __('Recojo') }}
     </h3>
 
     {{-- Ubicación de origen cargada por el Admin --}}
     @if ($vehiculo->ubicacion_origen_url)
         <a href="{{ $vehiculo->ubicacion_origen_url }}" target="_blank" rel="noopener noreferrer"
-           class="mt-3 flex items-center gap-2 rounded-xl bg-blue-50 ring-1 ring-blue-200 px-3.5 py-3 text-blue-800 hover:bg-blue-100 transition">
+           class="mt-3 flex items-center gap-2 rounded-xl bg-marca-morado/5 ring-1 ring-marca-morado/25 px-3.5 py-3 text-marca-morado hover:bg-marca-morado/10 transition">
             <x-icono nombre="etiqueta" clase="w-5 h-5 shrink-0" />
             <span class="font-semibold text-sm">{{ __('Abrir ubicación en Google Maps') }}</span>
         </a>
@@ -20,14 +20,14 @@
                 {{ mb_substr($vehiculo->gruero->name, 0, 1) }}
             </span>
             <div class="min-w-0">
-                <p class="text-xs text-slate-400">{{ __('Gruero asignado') }}</p>
+                <p class="text-xs text-slate-500">{{ __('Gruero asignado') }}</p>
                 <p class="font-semibold text-slate-800 truncate">{{ $vehiculo->gruero->name }}</p>
             </div>
 
             @can('gestionar usuarios')
                 @if ($vehiculo->gruero->telefono)
                     <a href="tel:{{ $vehiculo->gruero->telefono }}"
-                       class="ms-auto btn-secundario btn-sm text-blue-700 border-blue-200 hover:bg-blue-50">
+                       class="ms-auto btn-secundario btn-sm text-marca-morado border-marca-morado/30 hover:bg-marca-morado/5">
                         <x-icono nombre="telefono" clase="w-4 h-4" />{{ $vehiculo->gruero->telefono }}
                     </a>
                 @endif
@@ -44,7 +44,7 @@
                         <label class="cursor-pointer">
                             <input type="radio" wire:model="metodo_pago_gruero" value="{{ $valor }}" class="peer sr-only">
                             <span class="block text-center px-3 py-3 rounded-xl ring-1 ring-slate-200 bg-slate-50 text-slate-700 font-semibold text-sm
-                                         peer-checked:bg-blue-700 peer-checked:text-white peer-checked:ring-blue-700 transition">
+                                         peer-checked:bg-marca-morado peer-checked:text-white peer-checked:ring-marca-morado transition">
                                 {{ $etiqueta }}
                             </span>
                         </label>
@@ -79,7 +79,7 @@
                 <x-input-label for="monto_pagado" :value="__('¿Cuánto pagaste por el vehículo?')" />
                 <x-text-input id="monto_pagado" type="number" step="0.01" min="0" inputmode="decimal"
                               wire:model="monto_pagado" class="block w-full tabular" placeholder="0.00" />
-                <p class="text-xs text-slate-400 mt-1">{{ __('Queda registrado como lo que pagaste, con la fecha del recojo. El admin puede ajustar el costo después.') }}</p>
+                <p class="text-xs text-slate-500 mt-1">{{ __('Queda registrado como lo que pagaste, con la fecha del recojo. El admin puede ajustar el costo después.') }}</p>
                 <x-input-error :messages="$errors->get('monto_pagado')" />
             </div>
 
@@ -95,15 +95,15 @@
         {{-- Solo lectura --}}
         <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
             <div>
-                <dt class="text-slate-400 text-xs">{{ __('Forma de pago') }}</dt>
+                <dt class="text-slate-500 text-xs">{{ __('Forma de pago') }}</dt>
                 <dd class="font-semibold text-slate-800">{{ $vehiculo->metodo_pago_gruero?->etiqueta() ?? '—' }}</dd>
             </div>
             <div>
-                <dt class="text-slate-400 text-xs">{{ __('Dejado en') }}</dt>
+                <dt class="text-slate-500 text-xs">{{ __('Dejado en') }}</dt>
                 <dd class="font-semibold text-slate-800">{{ $vehiculo->ubicacion_destino?->etiqueta() ?? '—' }}</dd>
             </div>
             <div>
-                <dt class="text-slate-400 text-xs">{{ __('Titulación') }}</dt>
+                <dt class="text-slate-500 text-xs">{{ __('Titulación') }}</dt>
                 <dd>
                     @if ($vehiculo->estado_titulo)
                         <span class="chip {{ $vehiculo->estado_titulo->colorBadge() }}">{{ $vehiculo->estado_titulo->etiqueta() }}</span>
@@ -115,7 +115,7 @@
 
             @can('ver precios compra')
                 <div>
-                    <dt class="text-slate-400 text-xs">{{ __('Pagado por el gruero') }}</dt>
+                    <dt class="text-slate-500 text-xs">{{ __('Pagado por el gruero') }}</dt>
                     <dd class="font-semibold text-slate-800 tabular">
                         {{ $vehiculo->monto_pagado !== null ? '$'.number_format((float) $vehiculo->monto_pagado, 2) : '—' }}
                     </dd>

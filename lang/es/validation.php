@@ -188,8 +188,12 @@ return [
         'anio' => 'año',
         'vin' => 'VIN',
         'millas' => 'millas',
+        'color' => 'color',
+        'lugar' => 'lugar',
+        'tenia_catalizador_antes' => 'tenía catalizador antes',
+        'estado_catalizador' => 'estado del catalizador',
         'precio_compra' => 'precio de compra',
-        'precio_sugerido' => 'precio de venta sugerido',
+        'precio_sugerido' => 'precio de venta',
         'fecha_compra' => 'fecha de compra',
         'lugar_compra' => 'lugar de compra',
         'estado_titulo' => 'estado del título',
@@ -245,6 +249,13 @@ return [
         'catalizador' => 'catalizador',
         'gruero' => 'gruero',
         'masivo' => 'envío masivo',
+    ],
+
+    // Valor que muestran las reglas de fecha (before_or_equal:today).
+    'values' => [
+        'fecha' => ['today' => 'hoy'],
+        'fecha_compra' => ['today' => 'hoy'],
+        'fecha_venta' => ['today' => 'hoy'],
     ],
 
 ];
