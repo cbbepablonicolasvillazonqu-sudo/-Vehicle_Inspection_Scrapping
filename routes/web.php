@@ -2,9 +2,13 @@
 
 use App\Http\Controllers\ArchivoController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\IdiomaController;
 use App\Http\Controllers\ProfileController;
 use App\Livewire\Admin\GestionUsuarios;
 use App\Livewire\Admin\ReporteGanancias;
+use App\Livewire\Catalizadores\ListaCatalizadores;
+use App\Livewire\Catalogo\CatalogoPublico;
+use App\Livewire\Catalogo\FichaPublica;
 use App\Livewire\Dashboard;
 use App\Livewire\Vehiculos\AsignarRecojo;
 use App\Livewire\Vehiculos\EnvioJunkCar;
@@ -13,14 +17,21 @@ use App\Livewire\Vehiculos\FormularioVehiculo;
 use App\Livewire\Vehiculos\ListaVehiculos;
 use Illuminate\Support\Facades\Route;
 
-// La raíz siempre lleva al panel (o al login si no hay sesión).
-Route::redirect('/', '/panel');
+// Catálogo público: la portada del sitio, sin sesión. Solo muestra los autos
+// "Listo para la venta" (Vehicle::scopeEnCatalogo). El personal entra con el
+// botón "Iniciar sesión" y sigue llegando al panel como antes.
+Route::get('/', CatalogoPublico::class)->name('catalogo');
+Route::get('/autos/{vehiculo}', FichaPublica::class)->where('vehiculo', '[0-9]{1,18}')->name('catalogo.ficha');
+Route::get('/catalogo/fotos/{foto}', [ArchivoController::class, 'fotoCatalogo'])
+    ->whereNumber('foto')
+    ->middleware('throttle:240,1')
+    ->name('catalogo.foto');
 
 // Página de respaldo del service worker cuando no hay conexión (PWA).
 Route::view('/offline', 'offline')->name('offline');
 
 // Cambio de idioma (es/en). Accesible con o sin sesión (también en el login).
-Route::get('/idioma/{locale}', [\App\Http\Controllers\IdiomaController::class, 'cambiar'])
+Route::get('/idioma/{locale}', [IdiomaController::class, 'cambiar'])
     ->name('idioma.cambiar');
 
 Route::middleware('auth')->group(function () {
@@ -77,6 +88,16 @@ Route::middleware('auth')->prefix('archivos')->name('archivos.')->group(function
 // Asignación de recojo al Gruero (solo Admin).
 Route::middleware(['auth', 'permission:asignar recojo'])->group(function () {
     Route::get('/recojos/asignar', AsignarRecojo::class)->name('recojos.asignar');
+});
+
+// "Enviar a CAT": registro de catalizadores, su Excel y sus fotos (solo
+// Admin). El controlador y el componente vuelven a pedir el permiso.
+Route::middleware(['auth', 'permission:gestionar catalizadores'])->group(function () {
+    Route::get('/catalizadores', ListaCatalizadores::class)->name('catalizadores.index');
+    Route::get('/exportar/catalizadores', [ExportController::class, 'catalizadores'])->name('exportar.catalizadores');
+    Route::get('/archivos/catalizadores/{catalizador}', [ArchivoController::class, 'catalizador'])
+        ->whereNumber('catalizador')
+        ->name('archivos.catalizador');
 });
 
 // Envío masivo a Junk car con búsqueda y filtros (solo Admin: es él quien
