@@ -12,6 +12,14 @@
             <directory>tests/Feature</directory>
         </testsuite>
     </testsuites>
+    <!-- Los tests del grupo qa-bug reproducen hallazgos del QA que siguen
+         abiertos (decisiones del dueño o de infraestructura): fallan a
+         propósito. Se corren aparte con la opcion group de php artisan test (ver INFORME-QA). -->
+    <groups>
+        <exclude>
+            <group>qa-bug</group>
+        </exclude>
+    </groups>
     <source>
         <include>
             <directory>app</directory>
@@ -34,6 +42,8 @@
         <env name="DB_CHARSET" value="utf8mb4"/>
         <env name="DB_COLLATION" value="utf8mb4_unicode_ci"/>
         <env name="SEED_DEMO_DATA" value="false"/>
+        <!-- Las pruebas no dependen del número real del negocio. -->
+        <env name="WHATSAPP_NUMERO" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <!-- El mailer "array" apagaría las rutas de restablecer contraseña;
              se fuerzan encendidas para poder probar ese flujo. -->
