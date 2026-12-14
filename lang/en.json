@@ -140,7 +140,7 @@
     "Registrada por": "Registered by",
     "Ganancia:": "Profit:",
     "Registrar venta": "Register sale",
-    "Al guardar, el vehículo pasará a <span class=\"font-semibold text-blue-700\">Vendido</span> y el registro quedará bloqueado (solo Admin podrá editarlo).": "When you save, the vehicle will move to <span class=\"font-semibold text-blue-700\">Sold</span> and the record will be locked (only Admin can edit it).",
+    "Al guardar, el vehículo pasará a <span class=\"font-semibold text-marca-morado-claro\">Vendido</span> y el registro quedará bloqueado (solo Admin podrá editarlo).": "When you save, the vehicle will move to <span class=\"font-semibold text-marca-morado-claro\">Sold</span> and the record will be locked (only Admin can edit it).",
     "¿Confirmar la venta? El registro quedará bloqueado.": "Confirm the sale? The record will be locked.",
     "Marcar como Vendido": "Mark as Sold",
     "Fecha de venta *": "Sale date *",
